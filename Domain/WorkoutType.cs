@@ -1,4 +1,4 @@
-﻿namespace CA;
+﻿namespace WorkoutManagement.BL.Domain;
 
 public enum WorkoutType
 {
@@ -6,4 +6,5 @@ public enum WorkoutType
     Pull,
     Legs,
     Shoulders
+    
 }

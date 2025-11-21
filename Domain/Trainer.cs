@@ -1,4 +1,4 @@
-﻿namespace CA;
+﻿namespace WorkoutManagement.BL.Domain;
 
 public class Trainer
 {
@@ -9,6 +9,8 @@ public class Trainer
     public double Rating { get; set; } // kommagetal
     
     public string? PhoneNumber { get; set; }       // nullable string
+
+    public int Id { get; set; }
     
 
     public Trainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
