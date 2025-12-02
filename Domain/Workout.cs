@@ -2,7 +2,7 @@
 
 namespace WorkoutManagement.BL.Domain;
 
-public class Workout
+public class Workout : IValidatableObject
 {
     [Required]
     [MinLength(2)]
@@ -19,7 +19,6 @@ public class Workout
     
     public List<Exercise> Exercises { get; set; }
     
-    [Required]
     public int Id { get; set; }
     
     
