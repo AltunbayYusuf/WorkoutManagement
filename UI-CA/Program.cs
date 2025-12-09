@@ -20,12 +20,12 @@ if (databaseCreated)
     DataSeeder.Seed(context);
 }
 
-// 5) Create EF repository
+//5) Create EF repository
 IRepository repository = new Repository(context);
 
-// 6) Create manager
+//6) Create manager
 IManager manager = new Manager(repository);
 
-// 7) Start UI
+//7) Start UI
 var ui = new ConsoleUi(manager);
 ui.Run();
