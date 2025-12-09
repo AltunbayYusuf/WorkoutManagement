@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 
 namespace WorkoutManagement.BL.Domain;
 
@@ -17,6 +19,7 @@ public class Workout : IValidatableObject
     [Required]
     public WorkoutType WorkoutType { get; set; }
     
+    [NotMapped] 
     public List<Exercise> Exercises { get; set; }
     
     public int Id { get; set; }

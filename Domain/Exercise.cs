@@ -1,4 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 
 namespace WorkoutManagement.BL.Domain;
 
@@ -21,6 +23,7 @@ public class Exercise
     [Required]
     public WorkoutType WorkoutType { get; set; } // workout type
     
+    [NotMapped]
     public List<Workout> Workouts { get; set; }
     
     public int Id { get; set; }
