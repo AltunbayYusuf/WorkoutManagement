@@ -1,89 +1,146 @@
-﻿﻿using WorkoutManagement.BL.Domain;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using WorkoutManagement.BL.Domain;
 
-namespace WorkoutManagement.DAL.EF;
-
-public class Repository : IRepository
+namespace WorkoutManagement.DAL.EF
 {
-    private readonly WorkoutDbContext _context;
-
-    public Repository(WorkoutDbContext context)
+    public class Repository : IRepository
     {
-        _context = context;
-    }
+        private readonly WorkoutDbContext _context;
 
-    // CREATE METHODS
-    public void CreateExercise(Exercise exercise)
-    {
-        _context.Exercises.Add(exercise);
-        _context.SaveChanges();
-    }
-
-    public void CreateWorkout(Workout workout)
-    {
-        _context.Workouts.Add(workout);
-        _context.SaveChanges();
-    }
-
-    // READ SINGLE
-    public Exercise ReadExercise(int id)
-    {
-        return _context.Exercises
-            .AsNoTracking()
-            .FirstOrDefault(e => e.Id == id);
-    }
-
-    public Workout ReadWorkout(int id)
-    {
-        return _context.Workouts
-            .AsNoTracking()
-            .FirstOrDefault(w => w.Id == id);
-    }
-
-    // READ ALL
-    public IEnumerable<Exercise> ReadAllExercises()
-    {
-        return _context.Exercises.AsNoTracking().ToList();
-    }
-
-    public IEnumerable<Workout> ReadAllWorkouts()
-    {
-        return _context.Workouts.AsNoTracking().ToList();
-    }
-
-    // FILTERS
-    public IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType)
-    {
-        return _context.Workouts
-            .AsNoTracking()
-            .Where(w => w.WorkoutType == workoutType)
-            .ToList();
-    }
-
-    public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration)
-    {
-        IQueryable<Workout> query = _context.Workouts;
-
-        if (!string.IsNullOrWhiteSpace(name))
+        public Repository(WorkoutDbContext context)
         {
-            query = query.Where(w => w.Name.Contains(name));
+            _context = context;
         }
 
-        if (duration > 0)
+        // CREATE
+        public void CreateExercise(Exercise exercise)
         {
-            query = query.Where(w => w.Duration == duration);
+            _context.Exercises.Add(exercise);
+            _context.SaveChanges();
         }
 
-        return query
-            .AsNoTracking()
-            .ToList();
-    }
+        public void CreateWorkout(Workout workout)
+        {
+            _context.Workouts.Add(workout);
+            _context.SaveChanges();
+        }
 
-    public IEnumerable<Exercise> ReadExerciseByRepetition(int repetition)
-    {
-        return _context.Exercises
-            .AsNoTracking()
-            .Where(e => e.Repetitions == repetition)
-            .ToList();
+        // READ SINGLE
+        public Exercise ReadExercise(int id)
+        {
+            return _context.Exercises
+                .AsNoTracking()
+                .FirstOrDefault(e => e.Id == id);
+        }
+
+        public Workout ReadWorkout(int id)
+        {
+            return _context.Workouts
+                .AsNoTracking()
+                .FirstOrDefault(w => w.Id == id);
+        }
+
+        // READ ALL
+        public IEnumerable<Exercise> ReadAllExercises()
+        {
+            return _context.Exercises
+                .AsNoTracking()
+                .ToList();
+        }
+
+        public IEnumerable<Workout> ReadAllWorkouts()
+        {
+            return _context.Workouts
+                .AsNoTracking()
+                .ToList();
+        }
+
+        // FILTERS
+        public IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType)
+        {
+            return _context.Workouts
+                .AsNoTracking()
+                .Where(w => w.WorkoutType == workoutType)
+                .ToList();
+        }
+
+        public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration)
+        {
+            IQueryable<Workout> query = _context.Workouts;
+
+            if (!string.IsNullOrWhiteSpace(name))
+                query = query.Where(w => w.Name.Contains(name));
+
+            if (duration > 0)
+                query = query.Where(w => w.Duration == duration);
+
+            return query
+                .AsNoTracking()
+                .ToList();
+        }
+
+        public IEnumerable<Exercise> ReadExerciseByRepetition(int repetition)
+        {
+            return _context.Exercises
+                .AsNoTracking()
+                .Where(e => e.Repetitions == repetition)
+                .ToList();
+        }
+
+
+        // ----------------------------------------
+        // SPRINT 4 — EAGER LOADING
+        // ----------------------------------------
+
+        public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
+        {
+            return _context.Workouts
+                .Include(w => w.WorkoutExercises)
+                    .ThenInclude(we => we.Exercise)
+                .AsNoTracking()
+                .ToList();
+        }
+
+        public IEnumerable<Exercise> ReadAllExercisesWithWorkouts()
+        {
+            return _context.Exercises
+                .Include(e => e.WorkoutExercises)
+                    .ThenInclude(we => we.Workout)
+                .AsNoTracking()
+                .ToList();
+        }
+
+
+        // ----------------------------------------
+        // SPRINT 4 — RELATIONSHIP MANAGEMENT
+        // ----------------------------------------
+
+        public void CreateWorkoutExercise(WorkoutExercise workoutExercise)
+        {
+            _context.WorkoutExercises.Add(workoutExercise);
+            _context.SaveChanges();
+        }
+
+        public void DeleteWorkoutExercise(int workoutId, int exerciseId)
+        {
+            var link = _context.WorkoutExercises
+                .FirstOrDefault(we => we.WorkoutId == workoutId && we.ExerciseId == exerciseId);
+
+            if (link != null)
+            {
+                _context.WorkoutExercises.Remove(link);
+                _context.SaveChanges();
+            }
+        }
+
+        public IEnumerable<Exercise> ReadExercisesOfWorkout(int workoutId)
+        {
+            return _context.WorkoutExercises
+                .Where(we => we.WorkoutId == workoutId)
+                .Include(we => we.Exercise)
+                .Select(we => we.Exercise)
+                .AsNoTracking()
+                .ToList();
+        }
     }
 }

@@ -1,24 +1,32 @@
-﻿using WorkoutManagement.BL.Domain;
+﻿using System.Collections.Generic;
+using WorkoutManagement.BL.Domain;
 
-namespace WorkoutManagement.DAL;
-
-public interface IRepository
+namespace WorkoutManagement.DAL
 {
-    public Exercise ReadExercise(int id);
-    
-    public Workout ReadWorkout(int id);
-    
-    public IEnumerable<Exercise> ReadAllExercises();
-    
-    public IEnumerable<Workout> ReadAllWorkouts();
-    
-    public void CreateExercise(Exercise exercise);
-    
-    public void CreateWorkout(Workout workout);
+    public interface IRepository
+    {
+        // Basic CRUD
+        Exercise ReadExercise(int id);
+        Workout ReadWorkout(int id);
 
-    public IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType);
-    
-    public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration);
-    
-    public IEnumerable<Exercise> ReadExerciseByRepetition(int repetition);
+        IEnumerable<Exercise> ReadAllExercises();
+        IEnumerable<Workout> ReadAllWorkouts();
+
+        void CreateExercise(Exercise exercise);
+        void CreateWorkout(Workout workout);
+
+        // Filters
+        IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType);
+        IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration);
+        IEnumerable<Exercise> ReadExerciseByRepetition(int repetition);
+
+        // Sprint 4 – Eager loading
+        IEnumerable<Workout> ReadAllWorkoutsWithExercises();
+        IEnumerable<Exercise> ReadAllExercisesWithWorkouts();
+
+        // Sprint 4 – Relationship management
+        void CreateWorkoutExercise(WorkoutExercise workoutExercise);
+        void DeleteWorkoutExercise(int workoutId, int exerciseId);
+        IEnumerable<Exercise> ReadExercisesOfWorkout(int workoutId);
+    }
 }

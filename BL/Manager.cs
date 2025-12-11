@@ -1,79 +1,121 @@
-﻿﻿using System.ComponentModel.DataAnnotations;
-using WorkoutManagement.DAL;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using WorkoutManagement.BL.Domain;
+using WorkoutManagement.DAL;
 
-namespace WorkoutManagement.BL;
-
-public class Manager : IManager
+namespace WorkoutManagement.BL
 {
-    private readonly IRepository _repository;
-    public Manager(IRepository repository)
+    public class Manager : IManager
     {
-        _repository = repository;
-    }
+        private readonly IRepository _repository;
 
-    public Exercise GetExercise(int id)
-    {
-        return _repository.ReadExercise(id);
-    }
-
-    public Workout GetWorkout(int id)
-    {
-        return _repository.ReadWorkout(id);
-    }
-
-    public IEnumerable<Exercise> GetAllExercises()
-    {
-        return _repository.ReadAllExercises();
-    }
-
-    public IEnumerable<Workout> GetAllWorkouts()
-    {
-        return _repository.ReadAllWorkouts();
-    }
-    
-    public Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType type)
-    {
-        var exercise = new Exercise(name, sets, repetitions,difficultyLevel, type);
-
-        var context = new ValidationContext(exercise);
-        var results = new List<ValidationResult>();
-        if (!Validator.TryValidateObject(exercise, context, results, validateAllProperties: true))
+        public Manager(IRepository repository)
         {
-            throw new ValidationException("Exercise validation failed: " +
-                                          string.Join("\n", results.Select(r => r.ErrorMessage)));
+            _repository = repository;
         }
 
-        _repository.CreateExercise(exercise);
-        return exercise;
-    }
-    
-    public Workout AddWorkout(string name, string description, double duration, WorkoutType type)
-    {
-        var workout = new Workout(name, description, duration, type);
-        var context = new ValidationContext(workout);
-        var results = new List<ValidationResult>();
-        if (!Validator.TryValidateObject(workout, context, results, validateAllProperties: true))
+        public Exercise GetExercise(int id)
         {
-            throw new ValidationException("Workout validation failed: " +
-                                          string.Join("\n", results.Select(r => r.ErrorMessage)));
+            return _repository.ReadExercise(id);
         }
-        _repository.CreateWorkout(workout);
-        return workout;
-    }
 
-    public IEnumerable<Workout> GetWorkoutOfWorkoutType(WorkoutType workoutType)
-    {
-        return _repository.ReadWorkoutOfWorkoutType(workoutType);
-    }
+        public Workout GetWorkout(int id)
+        {
+            return _repository.ReadWorkout(id);
+        }
 
-    public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double duration)
-    {
-        return _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
-    }
+        public IEnumerable<Exercise> GetAllExercises()
+        {
+            return _repository.ReadAllExercises();
+        }
 
-    public IEnumerable<Exercise> GetExerciseByRepetition(int repetition)
-    {
-        return _repository.ReadExerciseByRepetition(repetition);
+        public IEnumerable<Workout> GetAllWorkouts()
+        {
+            return _repository.ReadAllWorkouts();
+        }
+
+        public Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType type)
+        {
+            var exercise = new Exercise(name, sets, repetitions, difficultyLevel, type);
+
+            var context = new ValidationContext(exercise);
+            var results = new List<ValidationResult>();
+
+            if (!Validator.TryValidateObject(exercise, context, results, true))
+                throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
+
+            _repository.CreateExercise(exercise);
+            return exercise;
+        }
+
+        public Workout AddWorkout(string name, string description, double duration, WorkoutType type)
+        {
+            var workout = new Workout(name, description, duration, type);
+
+            var context = new ValidationContext(workout);
+            var results = new List<ValidationResult>();
+
+            if (!Validator.TryValidateObject(workout, context, results, true))
+                throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
+
+            _repository.CreateWorkout(workout);
+            return workout;
+        }
+
+        public IEnumerable<Workout> GetWorkoutOfWorkoutType(WorkoutType workoutType)
+        {
+            return _repository.ReadWorkoutOfWorkoutType(workoutType);
+        }
+
+        public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double duration)
+        {
+            return _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
+        }
+
+        public IEnumerable<Exercise> GetExerciseByRepetition(int repetition)
+        {
+            return _repository.ReadExerciseByRepetition(repetition);
+        }
+
+        // -----------------------------
+        // Sprint 4 - Eager Loading
+        // -----------------------------
+
+        public IEnumerable<Workout> GetAllWorkoutsWithExercises()
+        {
+            return _repository.ReadAllWorkoutsWithExercises();
+        }
+
+        public IEnumerable<Exercise> GetAllExercisesWithWorkouts()
+        {
+            return _repository.ReadAllExercisesWithWorkouts();
+        }
+
+        // -----------------------------
+        // Sprint 4 - Relationship management
+        // -----------------------------
+
+        public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
+        {
+            var we = new WorkoutExercise
+            {
+                WorkoutId = workoutId,
+                ExerciseId = exerciseId,
+                Order = order
+            };
+
+            _repository.CreateWorkoutExercise(we);
+        }
+
+        public void RemoveExerciseFromWorkout(int workoutId, int exerciseId)
+        {
+            _repository.DeleteWorkoutExercise(workoutId, exerciseId);
+        }
+
+        public IEnumerable<Exercise> GetExercisesOfWorkout(int workoutId)
+        {
+            return _repository.ReadExercisesOfWorkout(workoutId);
+        }
     }
 }

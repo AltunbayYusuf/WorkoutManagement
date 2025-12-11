@@ -1,220 +1,235 @@
-﻿﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Globalization;
+using System.Linq;
 using WorkoutManagement.BL;
 using WorkoutManagement.BL.Domain;
 
-namespace WorkoutManagement.UI_CA;
-
-class ConsoleUi
+namespace WorkoutManagement.UI_CA
 {
-    private bool _continueRunning = true;
-    private readonly IManager _imanager;
-
-    public ConsoleUi(IManager imanager)
+    class ConsoleUi
     {
-        _imanager = imanager;
-    }
+        private bool _continueRunning = true;
+        private readonly IManager _imanager;
 
-    private static string FormatExercise(Exercise exercise)
-    {
-        return $"Title: {exercise.Name}\t" +
-               $"Sets: {exercise.Sets}\t" +
-               $"Reps: {exercise.Repetitions}\t" +
-               $"Difficultylevel: {exercise.DifficultyLevel}\t" +
-               $"Type: {exercise.WorkoutType}";
-    }
-
-    private static string FormatWorkout(Workout workout)
-    {
-        return $"Name: {workout.Name}\t" +
-               $"Description: {workout.Description}\t" +
-               $"Duration: {workout.Duration}h\t" +
-               $"Type: {workout.WorkoutType}";
-    }
-
-    public void Run()
-    {
-        while (_continueRunning)
+        public ConsoleUi(IManager imanager)
         {
-            Console.WriteLine("\nWhat would you like to do?");
-            Console.WriteLine("===========================");
-            Console.WriteLine("0) Quit");
-            Console.WriteLine("1) Show all exercises");
-            Console.WriteLine("2) Show exercises of workout type");
-            Console.WriteLine("3) Show all workouts");
-            Console.WriteLine("4) Show workouts by name and/or duration");
-            Console.WriteLine("5) Add a new exercise");
-            Console.WriteLine("6) Add a new workout");
-            Console.Write("Choose (0-6): ");
-            string choice = Console.ReadLine();
+            _imanager = imanager;
+        }
 
-            if (int.TryParse(choice, out int numericChoice) && numericChoice >= 0 && numericChoice <= 6)
+        private static string FormatExercise(Exercise exercise)
+        {
+            return $"Title: {exercise.Name}\tSets: {exercise.Sets}\tReps: {exercise.Repetitions}\tDifficulty: {exercise.DifficultyLevel}\tType: {exercise.WorkoutType}";
+        }
+
+        private static string FormatWorkoutBasic(Workout workout)
+        {
+            return $"Name: {workout.Name}\tDescription: {workout.Description}\tDuration: {workout.Duration}h\tType: {workout.WorkoutType}";
+        }
+
+        public void Run()
+        {
+            while (_continueRunning)
             {
-                switch (numericChoice)
+                Console.WriteLine("\nWhat would you like to do?");
+                Console.WriteLine("===========================");
+                Console.WriteLine("0) Quit");
+                Console.WriteLine("1) Show all exercises");
+                Console.WriteLine("2) Show exercises of workout type");
+                Console.WriteLine("3) Show all workouts (with exercises)");
+                Console.WriteLine("4) Show workouts by name and/or duration");
+                Console.WriteLine("5) Add a new exercise");
+                Console.WriteLine("6) Add a new workout");
+                Console.WriteLine("7) Add exercise to workout");
+                Console.WriteLine("8) Remove exercise from workout");
+                Console.Write("Choose (0-8): ");
+
+                string choice = Console.ReadLine();
+                Console.WriteLine();
+
+                if (int.TryParse(choice, out int numericChoice) && numericChoice >= 0 && numericChoice <= 8)
                 {
-                    case 0:
-                        Console.WriteLine("Bye! Until next time! :)");
-                        _continueRunning = false;
-                        Environment.Exit(1);
-                        break;
+                    switch (numericChoice)
+                    {
+                        case 0:
+                            Console.WriteLine("Bye! Until next time! :)");
+                            _continueRunning = false;
+                            Environment.Exit(0);
+                            break;
 
-                    case 1:
-                        Console.WriteLine("\nAll exercises");
-                        Console.WriteLine("==============");
-                        foreach (var exercise in _imanager.GetAllExercises())
-                        {
-                            Console.WriteLine(FormatExercise(exercise));
-                        }
-                        break;
+                        case 1:
+                            Console.WriteLine("All exercises");
+                            Console.WriteLine("==============");
+                            foreach (var exercise in _imanager.GetAllExercises())
+                                Console.WriteLine(FormatExercise(exercise));
+                            break;
 
-                    case 2:
-                        Console.WriteLine("\nWorkout types:");
-                        Console.WriteLine("==============");
+                        case 2:
+                            Console.WriteLine("Workout types:");
+                            foreach (var type in Enum.GetValues(typeof(WorkoutType)))
+                                Console.WriteLine(type);
 
-                        // Toon alle mogelijke workout types
-                        foreach (var type in Enum.GetValues(typeof(WorkoutType)))
-                        {
-                            Console.WriteLine(type);
-                        }
-
-                        Console.WriteLine("\nChoose a workout type:");
-                        string inputType = Console.ReadLine();
-
-                        // Probeer de input om te zetten naar een geldige WorkoutType
-                        if (Enum.TryParse(inputType, true, out WorkoutType chosenType))
-                        {
-                            Console.WriteLine($"\nExercises for {chosenType}:");
-                            Console.WriteLine("============================");
-
-                            // Haal alle oefeningen op via de manager en filter op type
-                            var exercisesOfType = _imanager.GetAllExercises()
-                                .Where(e => e.WorkoutType == chosenType)
-                                .ToList();
-
-                            if (exercisesOfType.Any())
+                            Console.Write("\nChoose a workout type: ");
+                            if (Enum.TryParse(Console.ReadLine(), true, out WorkoutType chosenType))
                             {
-                                foreach (var exercise in exercisesOfType)
-                                {
-                                    Console.WriteLine(FormatExercise(exercise));
-                                }
+                                Console.WriteLine($"\nExercises for {chosenType}:");
+                                Console.WriteLine("============================");
+                                var exercises = _imanager.GetAllExercises()
+                                    .Where(e => e.WorkoutType == chosenType);
+
+                                foreach (var e in exercises)
+                                    Console.WriteLine(FormatExercise(e));
                             }
                             else
                             {
-                                Console.WriteLine("No exercises found for this workout type.");
+                                Console.WriteLine("Invalid workout type.");
                             }
-                        }
-                        else
-                        {
-                            Console.WriteLine("Invalid workout type.");
-                        }
-                        break;
+                            break;
 
+                        case 3:
+                            Console.WriteLine("All workouts (with exercises)");
+                            Console.WriteLine("==============================");
 
-                    case 3:
-                        Console.WriteLine("\nAll workouts");
-                        Console.WriteLine("==============");
-                        foreach (var workout in _imanager.GetAllWorkouts())
-                        {
-                            Console.WriteLine(FormatWorkout(workout));
-                        }
-                        break;
+                            foreach (var workout in _imanager.GetAllWorkoutsWithExercises())
+                            {
+                                Console.WriteLine(workout.ToString());
+                            }
+                            break;
 
-                    case 4:
-                        Console.Write("\nEnter (part of) a workout name or leave blank: ");
-                        string nameTyped = Console.ReadLine();
+                        case 4:
+                            Console.Write("Enter (part of) a workout name or leave blank: ");
+                            string nameTyped = Console.ReadLine();
 
-                        Console.Write("Enter duration (as number, e.g. 1.5) or leave blank: ");
-                        string durationTyped = Console.ReadLine();
-                        double convertedDuration = 0;
-                        double.TryParse(durationTyped, NumberStyles.Any, CultureInfo.InvariantCulture, out convertedDuration);
+                            Console.Write("Enter duration (e.g. 1.5) or leave blank: ");
+                            double.TryParse(Console.ReadLine(), NumberStyles.Any, CultureInfo.InvariantCulture, out double duration);
 
-                        var filteredWorkouts = _imanager.GetAllWorkoutsByNameOrDuration(nameTyped, convertedDuration).ToList();
+                            var filtered = _imanager.GetAllWorkoutsByNameOrDuration(nameTyped, duration);
 
-                        if (filteredWorkouts.Any())
-                        {
                             Console.WriteLine("\nFiltered workouts:");
                             Console.WriteLine("==================");
-                            foreach (var workout in filteredWorkouts)
+                            foreach (var workout in filtered)
+                                Console.WriteLine(FormatWorkoutBasic(workout));
+
+                            break;
+
+                        case 5:
+                            bool validExercise;
+                            do
                             {
-                                Console.WriteLine(FormatWorkout(workout));
-                            }
-                        }
-                        else
-                        {
-                            Console.WriteLine("No workouts found! Check if the name or duration was correct.");
-                        }
-                        break;
+                                try
+                                {
+                                    Console.Write("Title: ");
+                                    string title = Console.ReadLine();
 
-                    case 5:
-                        bool validExercise;
-                        do
-                        {
-                            try
+                                    Console.Write("Sets: ");
+                                    int.TryParse(Console.ReadLine(), out int sets);
+
+                                    Console.Write("Repetitions: ");
+                                    int.TryParse(Console.ReadLine(), out int reps);
+
+                                    Console.Write("Difficulty (1-5): ");
+                                    int.TryParse(Console.ReadLine(), out int difficulty);
+
+                                    Console.Write("Workout type (Push, Pull, Legs, Shoulders): ");
+                                    Enum.TryParse(Console.ReadLine(), true, out WorkoutType type);
+
+                                    _imanager.AddExercise(title, sets, reps, difficulty, type);
+                                    Console.WriteLine($"{title} has been added.");
+                                    validExercise = true;
+                                }
+                                catch (ValidationException ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                    validExercise = false;
+                                }
+                            } while (!validExercise);
+                            break;
+
+                        case 6:
+                            bool validWorkout;
+                            do
                             {
-                                Console.Write("\nTitle: ");
-                                string title = Console.ReadLine();
+                                try
+                                {
+                                    Console.Write("Name: ");
+                                    string name = Console.ReadLine();
 
-                                Console.Write("Sets: ");
-                                int.TryParse(Console.ReadLine(), out int sets);
+                                    Console.Write("Description: ");
+                                    string description = Console.ReadLine();
 
-                                Console.Write("Repetitions: ");
-                                int.TryParse(Console.ReadLine(), out int reps);
+                                    Console.Write("Duration (e.g. 1.5): ");
+                                    double.TryParse(Console.ReadLine(), NumberStyles.Any, CultureInfo.InvariantCulture, out double dur);
 
-                                Console.Write("Difficultylevel (1-5): ");
-                                int.TryParse(Console.ReadLine(), out int difficulty);
+                                    Console.Write("Workout type: ");
+                                    Enum.TryParse(Console.ReadLine(), true, out WorkoutType wType);
 
-                                Console.Write("Workout type (Push, Pull, Legs, Shoulders): ");
-                                Enum.TryParse(Console.ReadLine(), true, out WorkoutType type);
+                                    _imanager.AddWorkout(name, description, dur, wType);
+                                    Console.WriteLine($"{name} has been added.");
+                                    validWorkout = true;
+                                }
+                                catch (ValidationException ex)
+                                {
+                                    Console.WriteLine(ex.Message);
+                                    validWorkout = false;
+                                }
+                            } while (!validWorkout);
+                            break;
 
-                                _imanager.AddExercise(title, sets, reps, difficulty, type);
-                                Console.WriteLine($"{title} has been added to the database.");
-                                validExercise = true;
-                            }
-                            catch (ValidationException ve)
-                            {
-                                Console.WriteLine($"\nError: {ve.ValidationResult.ErrorMessage}");
-                                validExercise = false;
-                            }
-                        } while (!validExercise);
-                        break;
+                        case 7:
+                            Console.WriteLine("Add exercise to workout");
+                            Console.WriteLine("========================");
 
-                    case 6:
-                        bool validWorkout;
-                        do
-                        {
-                            try
-                            {
-                                Console.Write("\nName: ");
-                                string name = Console.ReadLine();
+                            Console.WriteLine("\nWorkouts:");
+                            foreach (var w in _imanager.GetAllWorkouts())
+                                Console.WriteLine($"[{w.Id}] {w.Name}");
 
-                                Console.Write("Description: ");
-                                string description = Console.ReadLine();
+                            Console.Write("Choose workout ID: ");
+                            int workoutId = int.Parse(Console.ReadLine());
 
-                                Console.Write("Duration (hours, e.g. 1.5): ");
-                                double.TryParse(Console.ReadLine(), NumberStyles.Any, CultureInfo.InvariantCulture, out double duration);
+                            Console.WriteLine("\nExercises:");
+                            foreach (var e in _imanager.GetAllExercises())
+                                Console.WriteLine($"[{e.Id}] {e.Name}");
 
-                                Console.Write("Workout type (Push, Pull, Legs, Shoulders): ");
-                                Enum.TryParse(Console.ReadLine(), true, out WorkoutType type);
+                            Console.Write("Choose exercise ID: ");
+                            int exerciseId = int.Parse(Console.ReadLine());
 
-                                _imanager.AddWorkout(name, description, duration, type);
-                                Console.WriteLine($"{name} has been added to the database.");
-                                validWorkout = true;
-                            }
-                            catch (ValidationException ve)
-                            {
-                                Console.WriteLine($"\nError: {ve.ValidationResult.ErrorMessage}");
-                                validWorkout = false;
-                            }
-                        } while (!validWorkout);
-                        break;
+                            _imanager.AddExerciseToWorkout(workoutId, exerciseId);
+                            Console.WriteLine("Exercise added to workout.");
+                            break;
+
+                        case 8:
+                            Console.WriteLine("Remove exercise from workout");
+                            Console.WriteLine("============================");
+
+                            Console.WriteLine("\nWorkouts:");
+                            foreach (var w in _imanager.GetAllWorkouts())
+                                Console.WriteLine($"[{w.Id}] {w.Name}");
+
+                            Console.Write("Choose workout ID: ");
+                            int removeWorkoutId = int.Parse(Console.ReadLine());
+
+                            Console.WriteLine("\nExercises in this workout:");
+                            var exercisesOfWorkout = _imanager.GetExercisesOfWorkout(removeWorkoutId);
+
+                            foreach (var e in exercisesOfWorkout)
+                                Console.WriteLine($"[{e.Id}] {e.Name}");
+
+                            Console.Write("Choose exercise ID to remove: ");
+                            int removeExerciseId = int.Parse(Console.ReadLine());
+
+                            _imanager.RemoveExerciseFromWorkout(removeWorkoutId, removeExerciseId);
+                            Console.WriteLine("Exercise removed from workout.");
+                            break;
+                    }
+
+                    Thread.Sleep(700);
                 }
-
-                Thread.Sleep(1000);
-            }
-            else
-            {
-                Console.WriteLine("Invalid choice. Please choose a number between 0 and 6.");
-                Thread.Sleep(1000);
+                else
+                {
+                    Console.WriteLine("Invalid choice.");
+                    Thread.Sleep(700);
+                }
             }
         }
     }
