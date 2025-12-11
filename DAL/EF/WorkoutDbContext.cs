@@ -12,6 +12,9 @@ namespace WorkoutManagement.DAL.EF
         public DbSet<Workout> Workouts { get; set; }
         public DbSet<Trainer> Trainers { get; set; }
 
+        // ➕ DbSet voor de tussenklasse (Scenario 2)
+        public DbSet<WorkoutExercise> WorkoutExercises { get; set; }
+
         // Constructor volgens EF patroon
         public WorkoutDbContext(DbContextOptions<WorkoutDbContext> options)
             : base(options)
@@ -32,6 +35,25 @@ namespace WorkoutManagement.DAL.EF
                     }))
                     .LogTo(message => Debug.WriteLine(message), LogLevel.Information);
             }
+        }
+
+        // ➕ OnModelCreating voor Scenario 2 (composite key + relaties)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<WorkoutExercise>()
+                .HasKey(we => new { we.WorkoutId, we.ExerciseId });
+
+            modelBuilder.Entity<WorkoutExercise>()
+                .HasOne(we => we.Workout)
+                .WithMany(w => w.WorkoutExercises)
+                .HasForeignKey(we => we.WorkoutId);
+
+            modelBuilder.Entity<WorkoutExercise>()
+                .HasOne(we => we.Exercise)
+                .WithMany(e => e.WorkoutExercises)
+                .HasForeignKey(we => we.ExerciseId);
         }
 
         // CreateDatabase volgens opdracht

@@ -23,8 +23,7 @@ public class Exercise
     [Required]
     public WorkoutType WorkoutType { get; set; } // workout type
     
-    [NotMapped]
-    public List<Workout> Workouts { get; set; }
+    public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
     
     public int Id { get; set; }
 
@@ -35,8 +34,10 @@ public class Exercise
         Repetitions = repetitions;
         DifficultyLevel = difficultyLevel;
         WorkoutType = workoutType;
-        Workouts = new List<Workout>();
+
+        WorkoutExercises = new List<WorkoutExercise>(); // NIEUW
     }
+
     // ToString methode
     public override string ToString()
     {

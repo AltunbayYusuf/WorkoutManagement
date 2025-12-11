@@ -43,13 +43,12 @@ public static class DataSeeder
         var e28 = new Exercise("Calf Raise", 2, 10, 2, WorkoutType.Legs);
         var e29 = new Exercise("Hip Thrust", 3, 12, 4, WorkoutType.Legs);
 
-        // Alle exercises toevoegen in één keer
         context.Exercises.AddRange(new[]
         {
-            e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e16,e17,e18,
+            e1,e2,e3,e4,e5,e6,e7,e8,e9,
+            e10,e11,e12,e13,e14,e15,e16,e17,e18,
             e19,e20,e21,e22,e23,e24,e25,e26,e27,e28,e29
         });
-
 
         // --- 2) WORKOUTS AANMAKEN ---
         var w1 = new Workout("Push Day Gym", "Gym machines + barbell focus", 2, WorkoutType.Push);
@@ -62,29 +61,62 @@ public static class DataSeeder
 
         context.Workouts.AddRange(new[] { w1, w2, w3, w4, w5, w6, w7 });
 
-
-        // --- 3) RELATIES INVULLEN (MAG NOG MET LISTS) ---
-        // Sprint 3 zegt: EF-relaties worden nog niet gemapt, maar navigation lists mogen wel gevuld worden.
-
-        w1.Exercises.AddRange(new[] { e1, e2, e3, e6, e7, e8 });
-        w2.Exercises.AddRange(new[] { e1, e4, e5, e9 });
-
-        w3.Exercises.AddRange(new[] { e10, e11, e12, e14 });
-        w4.Exercises.AddRange(new[] { e13, e11, e12, e14 });
-
-        w5.Exercises.AddRange(new[] { e25, e26, e27, e28, e25 });
-        w6.Exercises.AddRange(new[] { e19, e20, e21 });
-        w7.Exercises.AddRange(new[] { e23, e24, e22 });
-
-
-        // --- 4) TRAINERS TOEVOEGEN ---
+        // --- 3) TRAINERS TOEVOEGEN ---
         var t1 = new Trainer("John Doe", "john@trainer.com", new DateTime(1982,4,12), 10, 4.5);
         var t2 = new Trainer("Sarah Smith", "sarah@trainer.com", new DateTime(1990,7,21), 5, 4.2);
 
         context.Trainers.AddRange(new[] { t1, t2 });
 
+        // --- 4) SAVE zodat Id's bestaan ---
+        context.SaveChanges();
 
-        // --- 5) SAVE + CLEAR TRACKER ---
+        // --- 5) WORKOUTEXERCISE RELATIES TOEVOEGEN ---
+        context.WorkoutExercises.AddRange(new[]
+        {
+            // PUSH DAY GYM
+            new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e1.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e2.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e3.Id, Order = 3 },
+            new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e6.Id, Order = 4 },
+            new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e7.Id, Order = 5 },
+            new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e8.Id, Order = 6 },
+
+            // PUSH DAY HOME
+            new WorkoutExercise { WorkoutId = w2.Id, ExerciseId = e1.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w2.Id, ExerciseId = e4.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w2.Id, ExerciseId = e5.Id, Order = 3 },
+            new WorkoutExercise { WorkoutId = w2.Id, ExerciseId = e9.Id, Order = 4 },
+
+            // PULL DAY LAT PULLDOWN
+            new WorkoutExercise { WorkoutId = w3.Id, ExerciseId = e10.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w3.Id, ExerciseId = e11.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w3.Id, ExerciseId = e12.Id, Order = 3 },
+            new WorkoutExercise { WorkoutId = w3.Id, ExerciseId = e14.Id, Order = 4 },
+
+            // PULL DAY PULL UPS
+            new WorkoutExercise { WorkoutId = w4.Id, ExerciseId = e13.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w4.Id, ExerciseId = e11.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w4.Id, ExerciseId = e12.Id, Order = 3 },
+            new WorkoutExercise { WorkoutId = w4.Id, ExerciseId = e14.Id, Order = 4 },
+
+            // LEG DAY
+            new WorkoutExercise { WorkoutId = w5.Id, ExerciseId = e25.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w5.Id, ExerciseId = e26.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w5.Id, ExerciseId = e27.Id, Order = 3 },
+            new WorkoutExercise { WorkoutId = w5.Id, ExerciseId = e28.Id, Order = 4 },
+
+            // SHOULDER DAY HOME
+            new WorkoutExercise { WorkoutId = w6.Id, ExerciseId = e19.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w6.Id, ExerciseId = e20.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w6.Id, ExerciseId = e21.Id, Order = 3 },
+
+            // SHOULDER DAY GYM
+            new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e23.Id, Order = 1 },
+            new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e24.Id, Order = 2 },
+            new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e22.Id, Order = 3 },
+        });
+
+        // --- 6) SAVE + CLEAR TRACKER ---
         context.SaveChanges();
         context.ChangeTracker.Clear();
     }

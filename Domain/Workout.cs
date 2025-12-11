@@ -19,8 +19,7 @@ public class Workout : IValidatableObject
     [Required]
     public WorkoutType WorkoutType { get; set; }
     
-    [NotMapped] 
-    public List<Exercise> Exercises { get; set; }
+    public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
     
     public int Id { get; set; }
     
@@ -31,7 +30,8 @@ public class Workout : IValidatableObject
         Description = description;
         Duration = duration;
         WorkoutType = workoutType;
-        Exercises = new List<Exercise>();
+        
+        WorkoutExercises = new List<WorkoutExercise>();
     }
     
     // Custom validatie: naam en beschrijving mogen niet identiek zijn
@@ -54,8 +54,13 @@ public class Workout : IValidatableObject
 
     public override string ToString()
     {
-        return $"{Name} [{WorkoutType}] - {Description} ({Duration}h)\n   Exercises:\n      {string.Join("\n      ", Exercises.Select(e => e.Name))}";
+        var exerciseList = WorkoutExercises != null && WorkoutExercises.Any()
+            ? string.Join("\n      ", WorkoutExercises.Select(we => we.Exercise.Name))
+            : "No exercises";
+
+        return $"{Name} [{WorkoutType}] - {Description} ({Duration}h)\n   Exercises:\n      {exerciseList}";
     }
+
 
 
  
