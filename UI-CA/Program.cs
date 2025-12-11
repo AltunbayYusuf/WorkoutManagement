@@ -12,7 +12,7 @@ optionsBuilder.UseSqlite("Data Source=WorkoutManagement.db");
 var context = new WorkoutDbContext(optionsBuilder.Options);
 
 // 3) Create database (Sprint 3 requirement)
-bool databaseCreated = context.CreateDatabase(true);
+bool databaseCreated = context.CreateDatabase(false);
 
 // 4) Seed only when database is new
 if (databaseCreated)
