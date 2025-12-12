@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
 using WorkoutManagement.BL.Domain;
+using WorkoutManagement.UI_MVC.Models;
 
 public class WorkoutController : Controller
 {
@@ -11,14 +12,14 @@ public class WorkoutController : Controller
         _manager = manager;
     }
 
-    // /Workout/Index
+    // GET: /Workout/Index
     public IActionResult Index()
     {
         var workouts = _manager.GetAllWorkouts();
         return View(workouts);
     }
 
-    // /Workout/Details/5
+    // GET: /Workout/Details/5
     public IActionResult Details(int id)
     {
         var workout = _manager.GetWorkoutWithExercises(id);
@@ -29,5 +30,32 @@ public class WorkoutController : Controller
         }
 
         return View(workout);
+    }
+
+    // GET: /Workout/Add
+    [HttpGet]
+    public IActionResult Add()
+    {
+        return View();
+    }
+
+    // POST: /Workout/Add
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Add(WorkoutCreateViewModel vm)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(vm);
+        }
+
+        var workout = _manager.AddWorkout(
+            vm.Name,
+            vm.Description,
+            vm.Duration,
+            vm.WorkoutType
+        );
+
+        return RedirectToAction("Details", new { id = workout.Id });
     }
 }

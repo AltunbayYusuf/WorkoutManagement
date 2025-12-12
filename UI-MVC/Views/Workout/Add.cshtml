@@ -1,0 +1,43 @@
+@model WorkoutManagement.UI_MVC.Models.WorkoutCreateViewModel
+
+@{
+    ViewData["Title"] = "Add Workout";
+}
+
+<h1>Add Workout</h1>
+
+<form asp-action="Add" method="post">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Duration" class="form-label"></label>
+        <input asp-for="Duration" class="form-control"/>
+        <span asp-validation-for="Duration" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="WorkoutType" class="form-label"></label>
+        <select asp-for="WorkoutType"
+                asp-items="Html.GetEnumSelectList<WorkoutManagement.BL.Domain.WorkoutType>()"
+                class="form-select">
+        </select>
+        <span asp-validation-for="WorkoutType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}
