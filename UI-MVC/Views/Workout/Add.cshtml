@@ -21,7 +21,7 @@
 
     <div class="mb-3">
         <label asp-for="Duration" class="form-label"></label>
-        <input asp-for="Duration" class="form-control"/>
+        <input asp-for="Duration" class="form-control" type="text" placeholder="bv. 1,5" />
         <span asp-validation-for="Duration" class="text-danger"></span>
     </div>
 
@@ -38,6 +38,3 @@
     <a asp-action="Index" class="btn btn-secondary">Cancel</a>
 </form>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial"/>
-}

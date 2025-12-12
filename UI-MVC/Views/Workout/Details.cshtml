@@ -45,7 +45,13 @@ else
             var e = we.Exercise;
             <tr>
                 <td>@we.Order</td>
-                <td>@e.Name</td>
+                <td>
+                    <a asp-controller="Exercise"
+                       asp-action="Details"
+                       asp-route-id="@e.Id">
+                        @e.Name
+                    </a>
+                </td>
                 <td>@e.Sets</td>
                 <td>@e.Repetitions</td>
                 <td>@(e.DifficultyLevel.HasValue ? e.DifficultyLevel.ToString() : "unknown")</td>
