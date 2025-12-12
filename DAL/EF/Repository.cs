@@ -147,5 +147,14 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .ToList();
         }
+        public Workout ReadWorkoutWithExercises(int id)
+        {
+            return _context.Workouts
+                .Include(w => w.WorkoutExercises)
+                .ThenInclude(we => we.Exercise)
+                .AsNoTracking()
+                .FirstOrDefault(w => w.Id == id);
+        }
+
     }
 }

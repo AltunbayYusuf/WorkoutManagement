@@ -151,5 +151,11 @@ namespace WorkoutManagement.DAL
         {
             throw new NotImplementedException();
         }
+        
+        public Workout ReadWorkoutWithExercises(int id)
+        {
+            return Workouts.FirstOrDefault(w => w.Id == id);
+        }
+
     }
 }

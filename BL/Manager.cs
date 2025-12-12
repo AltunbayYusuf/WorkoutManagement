@@ -117,5 +117,11 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadExercisesOfWorkout(workoutId);
         }
+        
+        public Workout GetWorkoutWithExercises(int id)
+        {
+            return _repository.ReadWorkoutWithExercises(id);
+        }
+
     }
 }

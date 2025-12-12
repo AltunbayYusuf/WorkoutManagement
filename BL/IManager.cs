@@ -29,5 +29,7 @@ namespace WorkoutManagement.BL
         void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1);
         void RemoveExerciseFromWorkout(int workoutId, int exerciseId);
         IEnumerable<Exercise> GetExercisesOfWorkout(int workoutId);
+        Workout GetWorkoutWithExercises(int id);
+        
     }
 }

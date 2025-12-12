@@ -28,5 +28,7 @@ namespace WorkoutManagement.DAL
         void CreateWorkoutExercise(WorkoutExercise workoutExercise);
         void DeleteWorkoutExercise(int workoutId, int exerciseId);
         IEnumerable<Exercise> ReadExercisesOfWorkout(int workoutId);
+        Workout ReadWorkoutWithExercises(int id);
+
     }
 }

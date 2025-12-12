@@ -1,0 +1,57 @@
+@model WorkoutManagement.BL.Domain.Workout
+
+@{
+    ViewData["Title"] = "Workout Details";
+}
+
+<h1>Workout Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Name</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+
+    <dt class="col-sm-2">Description</dt>
+    <dd class="col-sm-10">@Model.Description</dd>
+
+    <dt class="col-sm-2">Duration</dt>
+    <dd class="col-sm-10">@($"{Model.Duration:0.##} h")</dd>
+
+    <dt class="col-sm-2">Type</dt>
+    <dd class="col-sm-10">@Model.WorkoutType</dd>
+</dl>
+
+<h2>Exercises</h2>
+
+@if (Model.WorkoutExercises == null || !Model.WorkoutExercises.Any())
+{
+    <p>No exercises for this workout.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Order</th>
+            <th>Name</th>
+            <th>Sets</th>
+            <th>Reps</th>
+            <th>Difficulty</th>
+            <th>Type</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var we in Model.WorkoutExercises.OrderBy(x => x.Order))
+        {
+            var e = we.Exercise;
+            <tr>
+                <td>@we.Order</td>
+                <td>@e.Name</td>
+                <td>@e.Sets</td>
+                <td>@e.Repetitions</td>
+                <td>@(e.DifficultyLevel.HasValue ? e.DifficultyLevel.ToString() : "unknown")</td>
+                <td>@e.WorkoutType</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

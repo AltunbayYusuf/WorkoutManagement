@@ -1,0 +1,29 @@
+@model IEnumerable<WorkoutManagement.BL.Domain.Workout>
+
+<h1>Workouts</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Duration</th>
+        <th>Type</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var w in Model)
+    {
+        <tr>
+            <td>@w.Name</td>
+            <td>@w.Description</td>
+            <td>@($"{w.Duration:0.##} h")</td>
+            <td>@w.WorkoutType</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@w.Id">Details</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
