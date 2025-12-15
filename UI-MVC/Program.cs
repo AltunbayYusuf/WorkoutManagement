@@ -22,7 +22,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<WorkoutDbContext>();
-    bool created = context.CreateDatabase(false);
+    bool created = context.CreateDatabase(true);
 
     if (created)
     {
@@ -46,6 +46,6 @@ app.UseAuthorization();
 // 6️⃣ Default route → Workout/Index
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Workout}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

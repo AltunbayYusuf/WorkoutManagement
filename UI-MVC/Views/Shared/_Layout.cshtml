@@ -33,17 +33,31 @@
 
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-
-                    <!-- Home = Workouts -->
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link text-dark"
+                           asp-controller="Home"
+                           asp-action="Index">
+                            Home
+                        </a>
+                    </li>
+                    <!-- Workouts (Index) -->
+                    <li class="nav-item">
+                        <a class="nav-link text-dark"
+                           asp-controller="Workout"
+                           asp-action="Index">
+                            Workouts
+                        </a>
+                    </li>
+                    <!-- Add Workout -->
                     <li class="nav-item">
                         <a class="nav-link text-dark"
                            asp-controller="Workout"
                            asp-action="Add">
-                            Add Workouts
+                            Add Workout
                         </a>
                     </li>
-
-                    <!-- Privacy mag blijven -->
+                    <!-- Privacy -->
                     <li class="nav-item">
                         <a class="nav-link text-dark"
                            asp-controller="Home"
@@ -51,7 +65,6 @@
                             Privacy
                         </a>
                     </li>
-
                 </ul>
             </div>
         </div>
