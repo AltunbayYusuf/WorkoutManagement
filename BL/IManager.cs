@@ -5,7 +5,7 @@ namespace WorkoutManagement.BL
 {
     public interface IManager
     {
-        // Basic reads
+        //Basic reads
         Exercise GetExercise(int id);
         Workout GetWorkout(int id);
 
