@@ -1,13 +1,3 @@
-Goed. **Hier is het. Punt.**
-👉 **ÉÉN volledige README**
-👉 **ÉÉN keer kopiëren**
-👉 **Plakken in GitLab → Edit → Commit**
-👉 **Klaar**
-
-**Kopieer ALLES hieronder. Niets selectief. Alles in één keer.**
-
----
-
 ````md
 # Workout Management
 
