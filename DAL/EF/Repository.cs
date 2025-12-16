@@ -155,6 +155,18 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .FirstOrDefault(w => w.Id == id);
         }
+        
+        public IEnumerable<Trainer> ReadAllTrainers()
+        {
+            return _context.Trainers.AsNoTracking().ToList();
+        }
+
+        public void CreateTrainer(Trainer trainer)
+        {
+            _context.Trainers.Add(trainer);
+            _context.SaveChanges();
+        }
+
 
     }
 }

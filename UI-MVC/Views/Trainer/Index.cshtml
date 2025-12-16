@@ -1,0 +1,47 @@
+<h1>Trainers</h1>
+
+<button id="reloadBtn" class="btn btn-primary mb-3">
+    Reload trainers
+</button>
+
+<table class="table" id="trainersTable">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Birth date</th>
+        <th>Experience</th>
+        <th>Rating</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- JS vult dit -->
+    </tbody>
+</table>
+
+<script>
+    async function loadTrainers() {
+        const response = await fetch('/api/trainers');
+        const trainers = await response.json();
+
+        const tbody = document.querySelector('#trainersTable tbody');
+        tbody.innerHTML = '';
+
+        trainers.forEach(t => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${t.name}</td>
+                    <td>${t.email}</td>
+                    <td>${new Date(t.birthDate).toLocaleDateString()}</td>
+                    <td>${t.experienceYears} years</td>
+                    <td>${t.rating ?? 'unknown'}</td>
+                </tr>
+            `;
+        });
+    }
+
+    document.getElementById('reloadBtn')
+        .addEventListener('click', loadTrainers);
+
+    loadTrainers();
+</script>

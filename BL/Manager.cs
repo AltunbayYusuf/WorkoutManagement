@@ -122,6 +122,19 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadWorkoutWithExercises(id);
         }
+        
+        public IEnumerable<Trainer> GetAllTrainers()
+        {
+            return _repository.ReadAllTrainers();
+        }
+
+        public Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
+        {
+            var trainer = new Trainer(name, email, birthDate, experienceYears, rating);
+            _repository.CreateTrainer(trainer);
+            return trainer;
+        }
+
 
     }
 }

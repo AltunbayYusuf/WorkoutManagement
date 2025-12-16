@@ -29,6 +29,11 @@ namespace WorkoutManagement.DAL
         void DeleteWorkoutExercise(int workoutId, int exerciseId);
         IEnumerable<Exercise> ReadExercisesOfWorkout(int workoutId);
         Workout ReadWorkoutWithExercises(int id);
+        
+        // Sprint 6 - Trainers
+        IEnumerable<Trainer> ReadAllTrainers();
+        void CreateTrainer(Trainer trainer);
+
 
     }
 }

@@ -156,6 +156,17 @@ namespace WorkoutManagement.DAL
         {
             return Workouts.FirstOrDefault(w => w.Id == id);
         }
+        
+        public IEnumerable<Trainer> ReadAllTrainers()
+        {
+            throw new NotImplementedException();
+        }
+
+        public void CreateTrainer(Trainer trainer)
+        {
+            throw new NotImplementedException();
+        }
+
 
     }
 }
