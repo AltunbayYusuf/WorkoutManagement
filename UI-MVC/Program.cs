@@ -1,3 +1,4 @@
+using AspNetCoreLiveMonitoring.Extensions;
 using Microsoft.EntityFrameworkCore;
 using WorkoutManagement.BL;
 using WorkoutManagement.DAL;
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // 1️⃣ MVC activeren
 builder.Services.AddControllersWithViews();
+builder.Services.AddLiveMonitoring();
+
 
 // 2️⃣ DbContext registreren (SQLite)
 builder.Services.AddDbContext<WorkoutDbContext>(options =>
@@ -41,6 +44,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseAndMapLiveMonitoring();
 app.UseAuthorization();
 
 // 6️⃣ Default route → Workout/Index
