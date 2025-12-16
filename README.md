@@ -237,6 +237,7 @@ Content-Type: application/json
 ### Response
 
 HTTP/1.1 201 Created
+```
 
 ### Veel-op-veel relatie via API en JavaScript
 
