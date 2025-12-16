@@ -62,11 +62,58 @@ public static class DataSeeder
         context.Workouts.AddRange(new[] { w1, w2, w3, w4, w5, w6, w7 });
 
         // --- 3) TRAINERS TOEVOEGEN ---
-        var t1 = new Trainer("John Doe", "john@trainer.com", new DateTime(1982,4,12), 10, 4.5);
-        var t2 = new Trainer("Sarah Smith", "sarah@trainer.com", new DateTime(1990,7,21), 5, 4.2);
+        // --- 3) TRAINERS TOEVOEGEN ---
+        var trainers = new List<Trainer>
+        {
+            // Basis trainers
+            new Trainer(
+                "John Doe",
+                "john@trainer.com",
+                new DateTime(1982, 4, 12),
+                10,
+                4.5
+            ),
+            new Trainer(
+                "Sarah Smith",
+                "sarah@trainer.com",
+                new DateTime(1990, 7, 21),
+                5,
+                4.2
+            ),
 
-        context.Trainers.AddRange(new[] { t1, t2 });
+            // Bekende bodybuilders
+            new Trainer(
+                "Arnold Schwarzenegger",
+                "arnold@bodybuilding.com",
+                new DateTime(1947, 7, 30),
+                45,
+                5.0
+            ),
+            new Trainer(
+                "Ronnie Coleman",
+                "ronnie@bodybuilding.com",
+                new DateTime(1964, 5, 13),
+                40,
+                5.0
+            ),
+            new Trainer(
+                "Chris Bumstead",
+                "cbum@classic.com",
+                new DateTime(1995, 2, 2),
+                10,
+                4.9
+            ),
+            new Trainer(
+                "Dorian Yates",
+                "dorian@bodybuilding.com",
+                new DateTime(1962, 4, 19),
+                35,
+                4.8
+            )
+        };
 
+        context.Trainers.AddRange(trainers);
+        
         // --- 4) SAVE zodat Id's bestaan ---
         context.SaveChanges();
 
