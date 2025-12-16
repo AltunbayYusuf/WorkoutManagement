@@ -186,4 +186,90 @@ met **Workout als hoofdentiteit**.
 * Eager loading van gerelateerde data
 
 ```
+---
+
+## Sprint 6 – Web API, JavaScript & Live Monitoring
+
+In sprint 6 werd de webapplicatie uitgebreid met een Web API en
+client-side JavaScript. Hierbij werd de focus gelegd op het ophalen
+en aanpassen van data zonder volledige page reload.
+
+---
+
+### Derde entiteit: Trainer
+
+De entiteit **Trainer** werd gebruikt als derde entiteit voor deze sprint.
+Trainers worden opgehaald via een Web API en weergegeven in de UI
+aan de hand van JavaScript.
+
+* MVC-pagina zonder businesslogica
+* Data-ophaling via REST API
+* Dynamische rendering via JavaScript
+* Geen page refresh bij laden van data
+
+---
+
+### Web API
+
+Voor sprint 6 werden meerdere API-controllers toegevoegd:
+
+* `/api/trainers`
+* `/api/workouts`
+* `/api/workoutexercises`
+
+Deze endpoints worden aangesproken vanuit JavaScript en geven data
+terug in JSON-formaat.
+
+#### Voorbeeld API request
+
+```http
+POST /api/trainers
+Content-Type: application/json
+
+{
+  "name": "Jay Cutler",
+  "email": "jay@bodybuilding.com",
+  "birthDate": "1973-08-03",
+  "experienceYears": 30,
+  "rating": 4.7
+}
+
+### Response
+
+HTTP/1.1 201 Created
+
+### Veel-op-veel relatie via API en JavaScript
+
+De veel-op-veel relatie tussen Workout en Exercise wordt in sprint 6
+beheerd via een REST API en JavaScript op de detailpagina van een Exercise.
+
+Functionaliteit:
+
+Overzicht van workouts waarin een exercise voorkomt
+
+Toevoegen van een exercise aan een workout
+
+Gebruik van tussentabel WorkoutExercise
+
+Dynamische update zonder page reload
+
+### Enum-weergave
+
+Enum-waarden (zoals WorkoutType) worden via de API als integers
+doorgestuurd en client-side in JavaScript correct omgezet naar
+leesbare tekst (bv. Push, Pull, Legs, Shoulders).
+
+### Live Monitoring
+
+Voor het monitoren van HTTP-verkeer en database-communicatie werd
+het NuGet package KdGTI.AspNetCore.LiveMonitoring toegevoegd.
+
+Live monitoring via /live-monitoring
+
+Overzicht van HTTP-requests
+
+Inzicht in Entity Framework Core database queries
+
+Dit maakt het mogelijk om de communicatie tussen webapplicatie
+en databank live te volgen tijdens het gebruik van de applicatie.
 
