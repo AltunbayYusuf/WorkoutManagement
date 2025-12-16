@@ -14,9 +14,9 @@
     <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
         <div class="container-fluid">
 
-            <!-- Brand = Workouts -->
+            <!-- BRAND: WELKOMSTPAGINA -->
             <a class="navbar-brand"
-               asp-controller="Workout"
+               asp-controller="Home"
                asp-action="Index">
                 Workout Management
             </a>
@@ -33,23 +33,17 @@
 
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-                    <!-- Home -->
-                    <li class="nav-item">
-                        <a class="nav-link text-dark"
-                           asp-controller="Home"
-                           asp-action="Index">
-                            Home
-                        </a>
-                    </li>
-                    <!-- Workouts (Index) -->
+
+                    <!-- HOME = WORKOUTS OVERZICHT -->
                     <li class="nav-item">
                         <a class="nav-link text-dark"
                            asp-controller="Workout"
                            asp-action="Index">
-                            Workouts
+                            Home
                         </a>
                     </li>
-                    <!-- Add Workout -->
+
+                    <!-- ADD WORKOUT -->
                     <li class="nav-item">
                         <a class="nav-link text-dark"
                            asp-controller="Workout"
@@ -57,7 +51,8 @@
                             Add Workout
                         </a>
                     </li>
-                    <!-- Privacy -->
+
+                    <!-- PRIVACY (MAG BLIJVEN) -->
                     <li class="nav-item">
                         <a class="nav-link text-dark"
                            asp-controller="Home"
@@ -65,10 +60,12 @@
                             Privacy
                         </a>
                     </li>
+
                 </ul>
             </div>
         </div>
     </nav>
+    
 </header>
 
 <div class="container">
