@@ -34,6 +34,7 @@ namespace WorkoutManagement.BL
         // Sprint 6 - Trainers
         IEnumerable<Trainer> GetAllTrainers();
         Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating);
+        IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId);
 
         
     }

@@ -166,6 +166,10 @@ namespace WorkoutManagement.DAL
         {
             throw new NotImplementedException();
         }
+        public IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId)
+        {
+            throw new NotImplementedException();
+        }
 
 
     }

@@ -134,6 +134,10 @@ namespace WorkoutManagement.BL
             _repository.CreateTrainer(trainer);
             return trainer;
         }
+        public IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId)
+        {
+            return _repository.ReadWorkoutsOfExercise(exerciseId);
+        }
 
 
     }

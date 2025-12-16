@@ -33,6 +33,7 @@ namespace WorkoutManagement.DAL
         // Sprint 6 - Trainers
         IEnumerable<Trainer> ReadAllTrainers();
         void CreateTrainer(Trainer trainer);
+        IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId);
 
 
     }

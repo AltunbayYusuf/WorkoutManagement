@@ -156,6 +156,16 @@ namespace WorkoutManagement.DAL.EF
                 .FirstOrDefault(w => w.Id == id);
         }
         
+        public IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId)
+        {
+            return _context.WorkoutExercises
+                .Where(we => we.ExerciseId == exerciseId)
+                .Include(we => we.Workout)
+                .Select(we => we.Workout)
+                .AsNoTracking()
+                .ToList();
+        }
+        
         public IEnumerable<Trainer> ReadAllTrainers()
         {
             return _context.Trainers.AsNoTracking().ToList();
