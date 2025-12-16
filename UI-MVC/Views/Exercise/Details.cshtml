@@ -32,3 +32,117 @@
    class="btn btn-secondary mt-3">
     ← Back to workouts
 </a>
+<hr />
+
+<h2>Workouts containing this exercise</h2>
+
+<table class="table" id="workoutsTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<h3>Add this exercise to a workout</h3>
+
+<div class="mb-3">
+    <label for="workoutSelect" class="form-label">Workout</label>
+    <select id="workoutSelect" class="form-select"></select>
+</div>
+
+<div class="mb-3">
+    <label for="orderInput" class="form-label">Order</label>
+    <input type="number" id="orderInput" class="form-control" value="1" min="1" />
+</div>
+
+<button class="btn btn-primary" onclick="addExerciseToWorkout()">
+    Add
+</button>
+
+<script>
+    const exerciseId = @Model.Id;
+
+    // Enum mapping (Sprint 6: correcte weergave van enum)
+    const workoutTypeMap = {
+        0: "Push",
+        1: "Pull",
+        2: "Legs",
+        3: "Shoulders"
+    };
+
+    function getWorkoutTypeName(type) {
+        return workoutTypeMap[type] ?? "Unknown";
+    }
+
+    async function loadWorkouts() {
+        const response = await fetch(`/api/workoutexercises/exercise/${exerciseId}`);
+        const workouts = await response.json();
+
+        const tbody = document.querySelector('#workoutsTable tbody');
+        tbody.innerHTML = '';
+
+        if (workouts.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="text-muted">
+                        This exercise is not part of any workout yet.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        workouts.forEach(w => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${w.name}</td>
+                    <td>${getWorkoutTypeName(w.workoutType)}</td>
+                    <td>${w.duration} h</td>
+                </tr>`;
+        });
+    }
+
+    async function loadAllWorkouts() {
+        const response = await fetch('/api/workouts');
+        const workouts = await response.json();
+
+        const select = document.getElementById('workoutSelect');
+        select.innerHTML = '';
+
+        workouts.forEach(w => {
+            select.innerHTML += `
+                <option value="${w.id}">
+                    ${w.name}
+                </option>`;
+        });
+    }
+
+    async function addExerciseToWorkout() {
+        const workoutId = document.getElementById('workoutSelect').value;
+        const order = document.getElementById('orderInput').value;
+
+        await fetch('/api/workoutexercises', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                workoutId: workoutId,
+                exerciseId: exerciseId,
+                order: order
+            })
+        });
+
+        // Refresh UI without page reload (Sprint 6 requirement)
+        loadWorkouts();
+        loadAllWorkouts();
+    }
+
+    // Initial load
+    loadWorkouts();
+    loadAllWorkouts();
+</script>
+
