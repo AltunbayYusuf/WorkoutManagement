@@ -185,7 +185,7 @@ met **Workout als hoofdentiteit**.
 * Entity Framework Core met SQLite
 * Eager loading van gerelateerde data
 
-```
+
 ---
 
 ## Sprint 6 – Web API, JavaScript & Live Monitoring
