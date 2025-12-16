@@ -28,6 +28,38 @@ Elke entiteit bevat meerdere properties van verschillende types
 (string, int, double, enum en nullable property) en een `ToString()`-methode.
 De gebruiker kan gegevens raadplegen via een consolemenu.
 
+### UML-diagram
+
+```mermaid
+classDiagram
+    class Workout {
+        +string Name
+        +string Description
+        +double Duration
+        +WorkoutType WorkoutType
+    }
+
+    class Exercise {
+        +string Name
+        +int Sets
+        +int Repetitions
+        +int? DifficultyLevel
+        +WorkoutType WorkoutType
+    }
+
+    class Trainer {
+        +string Name
+        +string Email
+        +DateTime BirthDate
+        +int ExperienceYears
+        +double Rating
+    }
+
+    Workout "*" -- "*" Exercise : consists of
+    Trainer "1" -- "*" Workout : guides
+
+```
+
 ---
 
 ## Sprint 3 – Entity Framework Core (deel 1)
