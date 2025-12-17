@@ -17,8 +17,9 @@ public class Exercise
     [Required]
     public int Repetitions { get; set; }        // int
     
-    [Required]
-    public int? DifficultyLevel { get; set; }   // nullable int
+    [Range(1, 5)]
+    public int? DifficultyLevel { get; set; }
+
     
     [Required]
     public WorkoutType WorkoutType { get; set; } // workout type

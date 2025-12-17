@@ -54,6 +54,12 @@ namespace WorkoutManagement.DAL.EF
                 .HasOne(we => we.Exercise)
                 .WithMany(e => e.WorkoutExercises)
                 .HasForeignKey(we => we.ExerciseId);
+            modelBuilder.Entity<Trainer>()
+                .HasMany(t => t.Workouts)
+                .WithOne(w => w.Trainer)
+                .HasForeignKey(w => w.TrainerId)
+                .IsRequired();
+
         }
 
         // CreateDatabase volgens opdracht

@@ -23,6 +23,10 @@ public class Workout : IValidatableObject
     
     public int Id { get; set; }
     
+    public int TrainerId { get; set; }
+    public Trainer Trainer { get; set; }
+
+    
     
     public Workout(string name, string description, double duration, WorkoutType workoutType)
     {

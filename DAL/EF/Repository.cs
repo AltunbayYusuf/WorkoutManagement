@@ -66,21 +66,22 @@ namespace WorkoutManagement.DAL.EF
 
         public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration)
         {
-            if (string.IsNullOrWhiteSpace(name) && duration <= 0)
-                return _context.Workouts.AsNoTracking().ToList();
+            IQueryable<Workout> q = _context.Workouts.AsNoTracking();
 
-            name = name?.ToLower();
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                string n = name.Trim().ToLower();
+                q = q.Where(w => w.Name.ToLower().Contains(n));
+            }
 
-            return _context.Workouts
-                .AsNoTracking()
-                .Where(w =>
-                    (!string.IsNullOrWhiteSpace(name) &&
-                     w.Name.ToLower().Contains(name))
-                    ||
-                    (duration > 0 && w.Duration == duration)
-                )
-                .ToList();
+            if (duration > 0)
+            {
+                q = q.Where(w => w.Duration == duration);
+            }
+
+            return q.ToList();
         }
+
 
 
 

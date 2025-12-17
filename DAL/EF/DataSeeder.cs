@@ -1,5 +1,4 @@
-﻿﻿using Microsoft.EntityFrameworkCore;
-using WorkoutManagement.BL.Domain;
+﻿using WorkoutManagement.BL.Domain;
 
 namespace WorkoutManagement.DAL.EF;
 
@@ -7,7 +6,9 @@ public static class DataSeeder
 {
     public static void Seed(WorkoutDbContext context)
     {
-        // --- 1) EXERCISES AANMAKEN ---
+        // ----------------------------
+        // 1) EXERCISES
+        // ----------------------------
         var e1 = new Exercise("Dumbell Incline Chest Press", 3, 12, 5, WorkoutType.Push);
         var e2 = new Exercise("Machine Chest Press", 3, 12, 2, WorkoutType.Push);
         var e3 = new Exercise("Machine Chest Fly", 3, 12, 3, WorkoutType.Push);
@@ -25,13 +26,13 @@ public static class DataSeeder
         var e13 = new Exercise("Assisted Pull up", 2, 8, 4, WorkoutType.Pull);
         var e14 = new Exercise("Back Extension", 2, 10, 2, WorkoutType.Pull);
 
-        var e15 = new Exercise("Seated Dumbbel Curl", 3, 12, 3, WorkoutType.Pull);
+        var e15 = new Exercise("Seated Dumbbell Curl", 3, 12, 3, WorkoutType.Pull);
         var e16 = new Exercise("Hammer Curl", 3, 12, 3, WorkoutType.Pull);
         var e17 = new Exercise("High Cable Bicep Curl", 3, 10, 4, WorkoutType.Pull);
         var e18 = new Exercise("Cable Hammer Curl", 3, 10, 4, WorkoutType.Pull);
 
-        var e19 = new Exercise("Dumbbel Shoulder Press", 2, 10, 5, WorkoutType.Shoulders);
-        var e20 = new Exercise("Dumbbel Lateral Raise", 3, 10, 3, WorkoutType.Shoulders);
+        var e19 = new Exercise("Dumbbell Shoulder Press", 2, 10, 5, WorkoutType.Shoulders);
+        var e20 = new Exercise("Dumbbell Lateral Raise", 3, 10, 3, WorkoutType.Shoulders);
         var e21 = new Exercise("Dumbbell Rear Delt Fly", 2, 10, 5, WorkoutType.Shoulders);
         var e22 = new Exercise("Machine Rear Delt Fly", 2, 10, 3, WorkoutType.Shoulders);
         var e23 = new Exercise("Cable Front Raise", 2, 10, 3, WorkoutType.Shoulders);
@@ -43,83 +44,43 @@ public static class DataSeeder
         var e28 = new Exercise("Calf Raise", 2, 10, 2, WorkoutType.Legs);
         var e29 = new Exercise("Hip Thrust", 3, 12, 4, WorkoutType.Legs);
 
-        context.Exercises.AddRange(new[]
-        {
+        context.Exercises.AddRange(
             e1,e2,e3,e4,e5,e6,e7,e8,e9,
             e10,e11,e12,e13,e14,e15,e16,e17,e18,
-            e19,e20,e21,e22,e23,e24,e25,e26,e27,e28,e29
-        });
+            e19,e20,e21,e22,e23,e24,
+            e25,e26,e27,e28,e29
+        );
 
-        // --- 2) WORKOUTS AANMAKEN ---
-        var w1 = new Workout("Push Day Gym", "Gym machines + barbell focus", 2, WorkoutType.Push);
-        var w2 = new Workout("Push Day Home", "At home dumbbell workout", 1.5, WorkoutType.Push);
-        var w3 = new Workout("Pull Day Lat Pulldown", "Lat pulldown based routine", 1.5, WorkoutType.Pull);
-        var w4 = new Workout("Pull Day pull ups", "Pull-up centered routine", 1.5, WorkoutType.Pull);
-        var w5 = new Workout("Leg Day", "Leg day with long rests", 1.75, WorkoutType.Legs);
-        var w6 = new Workout("Shoulder Day Home", "Shoulders at home", 0.45, WorkoutType.Shoulders);
-        var w7 = new Workout("Shoulder Day Gym", "Shoulders with machines", 0.45, WorkoutType.Shoulders);
+        // ----------------------------
+        // 2) TRAINERS
+        // ----------------------------
+        var t1 = new Trainer("John Doe", "john@fit.com", new DateTime(1985, 3, 12), 10, 4.5);
+        var t2 = new Trainer("Sarah Fit", "sarah@fit.com", new DateTime(1990, 7, 5), 7, 4.2);
+        var t3 = new Trainer("Mike Strong", "mike@fit.com", new DateTime(1982, 11, 20), 15, 4.8);
+        var t4 = new Trainer("Emma Power", "emma@fit.com", new DateTime(1995, 1, 8), 4, 3.9);
+        var t5 = new Trainer("Liam Coach", "liam@fit.com", new DateTime(1988, 6, 30), 9, 4.1);
 
-        context.Workouts.AddRange(new[] { w1, w2, w3, w4, w5, w6, w7 });
+        context.Trainers.AddRange(t1, t2, t3, t4, t5);
+        context.SaveChanges(); // IDs bestaan
 
-        // --- 3) TRAINERS TOEVOEGEN ---
-        // --- 3) TRAINERS TOEVOEGEN ---
-        var trainers = new List<Trainer>
-        {
-            // Basis trainers
-            new Trainer(
-                "John Doe",
-                "john@trainer.com",
-                new DateTime(1982, 4, 12),
-                10,
-                4.5
-            ),
-            new Trainer(
-                "Sarah Smith",
-                "sarah@trainer.com",
-                new DateTime(1990, 7, 21),
-                5,
-                4.2
-            ),
+        // ----------------------------
+        // 3) WORKOUTS + TRAINER KOPPELING
+        // ----------------------------
+        var w1 = new Workout("Push Day Gym", "Gym machines + barbell focus", 2, WorkoutType.Push) { TrainerId = t1.Id };
+        var w2 = new Workout("Push Day Home", "At home dumbbell workout", 1.5, WorkoutType.Push) { TrainerId = t1.Id };
+        var w3 = new Workout("Pull Day Lat Pulldown", "Lat pulldown based routine", 1.5, WorkoutType.Pull) { TrainerId = t2.Id };
+        var w4 = new Workout("Pull Day Pull Ups", "Pull-up centered routine", 1.5, WorkoutType.Pull) { TrainerId = t3.Id };
+        var w5 = new Workout("Leg Day", "Leg day with long rests", 1.75, WorkoutType.Legs) { TrainerId = t4.Id };
+        var w6 = new Workout("Shoulder Day Home", "Shoulders at home", 0.45, WorkoutType.Shoulders) { TrainerId = t5.Id };
+        var w7 = new Workout("Shoulder Day Gym", "Shoulders with machines", 0.45, WorkoutType.Shoulders) { TrainerId = t5.Id };
 
-            // Bekende bodybuilders
-            new Trainer(
-                "Arnold Schwarzenegger",
-                "arnold@bodybuilding.com",
-                new DateTime(1947, 7, 30),
-                45,
-                5.0
-            ),
-            new Trainer(
-                "Ronnie Coleman",
-                "ronnie@bodybuilding.com",
-                new DateTime(1964, 5, 13),
-                40,
-                5.0
-            ),
-            new Trainer(
-                "Chris Bumstead",
-                "cbum@classic.com",
-                new DateTime(1995, 2, 2),
-                10,
-                4.9
-            ),
-            new Trainer(
-                "Dorian Yates",
-                "dorian@bodybuilding.com",
-                new DateTime(1962, 4, 19),
-                35,
-                4.8
-            )
-        };
+        context.Workouts.AddRange(w1, w2, w3, w4, w5, w6, w7);
+        context.SaveChanges(); // Workout IDs bestaan
 
-        context.Trainers.AddRange(trainers);
-        
-        // --- 4) SAVE zodat Id's bestaan ---
-        context.SaveChanges();
-
-        // --- 5) WORKOUTEXERCISE RELATIES TOEVOEGEN ---
-        context.WorkoutExercises.AddRange(new[]
-        {
+        // ----------------------------
+        // 4) WORKOUTEXERCISE (Scenario 2)
+        // ----------------------------
+        context.WorkoutExercises.AddRange(
             // PUSH DAY GYM
             new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e1.Id, Order = 1 },
             new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e2.Id, Order = 2 },
@@ -152,18 +113,16 @@ public static class DataSeeder
             new WorkoutExercise { WorkoutId = w5.Id, ExerciseId = e27.Id, Order = 3 },
             new WorkoutExercise { WorkoutId = w5.Id, ExerciseId = e28.Id, Order = 4 },
 
-            // SHOULDER DAY HOME
+            // SHOULDER DAYS
             new WorkoutExercise { WorkoutId = w6.Id, ExerciseId = e19.Id, Order = 1 },
             new WorkoutExercise { WorkoutId = w6.Id, ExerciseId = e20.Id, Order = 2 },
             new WorkoutExercise { WorkoutId = w6.Id, ExerciseId = e21.Id, Order = 3 },
 
-            // SHOULDER DAY GYM
             new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e23.Id, Order = 1 },
             new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e24.Id, Order = 2 },
-            new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e22.Id, Order = 3 },
-        });
+            new WorkoutExercise { WorkoutId = w7.Id, ExerciseId = e22.Id, Order = 3 }
+        );
 
-        // --- 6) SAVE + CLEAR TRACKER ---
         context.SaveChanges();
         context.ChangeTracker.Clear();
     }

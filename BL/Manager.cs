@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using WorkoutManagement.BL.Domain;
@@ -14,6 +15,10 @@ namespace WorkoutManagement.BL
         {
             _repository = repository;
         }
+
+        // -----------------------------
+        // READ
+        // -----------------------------
 
         public Exercise GetExercise(int id)
         {
@@ -34,6 +39,15 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadAllWorkouts();
         }
+
+        public IEnumerable<Trainer> GetAllTrainers()
+        {
+            return _repository.ReadAllTrainers();
+        }
+
+        // -----------------------------
+        // CREATE + VALIDATION (Sprint 2)
+        // -----------------------------
 
         public Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType type)
         {
@@ -63,6 +77,24 @@ namespace WorkoutManagement.BL
             return workout;
         }
 
+        public Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
+        {
+            var trainer = new Trainer(name, email, birthDate, experienceYears, rating);
+
+            var context = new ValidationContext(trainer);
+            var results = new List<ValidationResult>();
+
+            if (!Validator.TryValidateObject(trainer, context, results, true))
+                throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
+
+            _repository.CreateTrainer(trainer);
+            return trainer;
+        }
+
+        // -----------------------------
+        // FILTERS
+        // -----------------------------
+
         public IEnumerable<Workout> GetWorkoutOfWorkoutType(WorkoutType workoutType)
         {
             return _repository.ReadWorkoutOfWorkoutType(workoutType);
@@ -79,7 +111,7 @@ namespace WorkoutManagement.BL
         }
 
         // -----------------------------
-        // Sprint 4 - Eager Loading
+        // Sprint 4 — EAGER LOADING
         // -----------------------------
 
         public IEnumerable<Workout> GetAllWorkoutsWithExercises()
@@ -92,8 +124,18 @@ namespace WorkoutManagement.BL
             return _repository.ReadAllExercisesWithWorkouts();
         }
 
+        public Workout GetWorkoutWithExercises(int id)
+        {
+            return _repository.ReadWorkoutWithExercises(id);
+        }
+
+        public IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId)
+        {
+            return _repository.ReadWorkoutsOfExercise(exerciseId);
+        }
+
         // -----------------------------
-        // Sprint 4 - Relationship management
+        // Sprint 4 — RELATIONSHIP MANAGEMENT
         // -----------------------------
 
         public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
@@ -117,28 +159,5 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadExercisesOfWorkout(workoutId);
         }
-        
-        public Workout GetWorkoutWithExercises(int id)
-        {
-            return _repository.ReadWorkoutWithExercises(id);
-        }
-        
-        public IEnumerable<Trainer> GetAllTrainers()
-        {
-            return _repository.ReadAllTrainers();
-        }
-
-        public Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
-        {
-            var trainer = new Trainer(name, email, birthDate, experienceYears, rating);
-            _repository.CreateTrainer(trainer);
-            return trainer;
-        }
-        public IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId)
-        {
-            return _repository.ReadWorkoutsOfExercise(exerciseId);
-        }
-
-
     }
 }
