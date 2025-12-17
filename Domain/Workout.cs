@@ -60,7 +60,7 @@ public class Workout : IValidatableObject
             ? string.Join("\n      ", WorkoutExercises.Select(we => we.Exercise.Name))
             : "No exercises";
 
-        return $"{Name} [{WorkoutType}] - {Description} ({Duration}h)\n   Exercises:\n      {exerciseList}";
+        return $"{Name} [{WorkoutType}] - {Description} ({Duration}h)\n   Exercises:\n     {exerciseList}";
     }
 
 
