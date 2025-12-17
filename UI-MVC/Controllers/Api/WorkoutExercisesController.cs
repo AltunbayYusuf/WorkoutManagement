@@ -15,7 +15,6 @@ namespace UI_MVC.Controllers.Api
             _manager = manager;
         }
 
-        // GET: api/workoutexercises/exercise/5
         [HttpGet("exercise/{exerciseId}")]
         public IActionResult GetWorkoutsOfExercise(int exerciseId)
         {
@@ -23,7 +22,6 @@ namespace UI_MVC.Controllers.Api
             return Ok(workouts);
         }
 
-        // POST: api/workoutexercises
         [HttpPost]
         public IActionResult AddExerciseToWorkout([FromBody] WorkoutExercise we)
         {

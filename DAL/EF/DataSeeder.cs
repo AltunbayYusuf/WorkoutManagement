@@ -6,9 +6,6 @@ public static class DataSeeder
 {
     public static void Seed(WorkoutDbContext context)
     {
-        // ----------------------------
-        // 1) EXERCISES
-        // ----------------------------
         var e1 = new Exercise("Dumbell Incline Chest Press", 3, 12, 5, WorkoutType.Push);
         var e2 = new Exercise("Machine Chest Press", 3, 12, 2, WorkoutType.Push);
         var e3 = new Exercise("Machine Chest Fly", 3, 12, 3, WorkoutType.Push);
@@ -51,9 +48,6 @@ public static class DataSeeder
             e25,e26,e27,e28,e29
         );
 
-        // ----------------------------
-        // 2) TRAINERS
-        // ----------------------------
         var t1 = new Trainer("John Doe", "john@fit.com", new DateTime(1985, 3, 12), 10, 4.5);
         var t2 = new Trainer("Sarah Fit", "sarah@fit.com", new DateTime(1990, 7, 5), 7, 4.2);
         var t3 = new Trainer("Mike Strong", "mike@fit.com", new DateTime(1982, 11, 20), 15, 4.8);
@@ -61,11 +55,8 @@ public static class DataSeeder
         var t5 = new Trainer("Liam Coach", "liam@fit.com", new DateTime(1988, 6, 30), 9, 4.1);
 
         context.Trainers.AddRange(t1, t2, t3, t4, t5);
-        context.SaveChanges(); // IDs bestaan
-
-        // ----------------------------
-        // 3) WORKOUTS + TRAINER KOPPELING
-        // ----------------------------
+        context.SaveChanges(); 
+        
         var w1 = new Workout("Push Day Gym", "Gym machines + barbell focus", 2, WorkoutType.Push) { TrainerId = t1.Id };
         var w2 = new Workout("Push Day Home", "At home dumbbell workout", 1.5, WorkoutType.Push) { TrainerId = t1.Id };
         var w3 = new Workout("Pull Day Lat Pulldown", "Lat pulldown based routine", 1.5, WorkoutType.Pull) { TrainerId = t2.Id };
@@ -76,10 +67,7 @@ public static class DataSeeder
 
         context.Workouts.AddRange(w1, w2, w3, w4, w5, w6, w7);
         context.SaveChanges(); // Workout IDs bestaan
-
-        // ----------------------------
-        // 4) WORKOUTEXERCISE (Scenario 2)
-        // ----------------------------
+        
         context.WorkoutExercises.AddRange(
             // PUSH DAY GYM
             new WorkoutExercise { WorkoutId = w1.Id, ExerciseId = e1.Id, Order = 1 },

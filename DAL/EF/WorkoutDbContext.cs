@@ -7,21 +7,17 @@ namespace WorkoutManagement.DAL.EF
 {
     public class WorkoutDbContext : DbContext
     {
-        // DbSets voor ALLE entiteiten in jouw Domain
         public DbSet<Exercise> Exercises { get; set; }
         public DbSet<Workout> Workouts { get; set; }
         public DbSet<Trainer> Trainers { get; set; }
 
-        // ➕ DbSet voor de tussenklasse (Scenario 2)
         public DbSet<WorkoutExercise> WorkoutExercises { get; set; }
 
-        // Constructor volgens EF patroon
         public WorkoutDbContext(DbContextOptions<WorkoutDbContext> options)
             : base(options)
         {
         }
 
-        // Configureer SQLite + logging (Sprint 3)
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
@@ -37,7 +33,6 @@ namespace WorkoutManagement.DAL.EF
             }
         }
 
-        // ➕ OnModelCreating voor Scenario 2 (composite key + relaties)
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -62,7 +57,6 @@ namespace WorkoutManagement.DAL.EF
 
         }
 
-        // CreateDatabase volgens opdracht
         public bool CreateDatabase(bool deleteIfExists)
         {
             if (deleteIfExists)

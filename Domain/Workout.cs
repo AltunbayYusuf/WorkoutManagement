@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 
 namespace WorkoutManagement.BL.Domain;
@@ -38,7 +37,6 @@ public class Workout : IValidatableObject
         WorkoutExercises = new List<WorkoutExercise>();
     }
     
-    // Custom validatie: naam en beschrijving mogen niet identiek zijn
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (string.Equals(Name, Description, StringComparison.OrdinalIgnoreCase))

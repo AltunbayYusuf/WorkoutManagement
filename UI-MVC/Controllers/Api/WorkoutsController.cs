@@ -14,7 +14,6 @@ namespace UI_MVC.Controllers.Api
             _manager = manager;
         }
 
-        // GET: /api/workouts
         [HttpGet]
         public IActionResult GetAll()
         {

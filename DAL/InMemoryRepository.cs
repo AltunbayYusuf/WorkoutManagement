@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using WorkoutManagement.BL.Domain;
+﻿using WorkoutManagement.BL.Domain;
 
 namespace WorkoutManagement.DAL
 {
@@ -54,11 +51,7 @@ namespace WorkoutManagement.DAL
             exercise.WorkoutExercises = new List<WorkoutExercise>();
             Exercises.Add(exercise);
         }
-
-
-        // ---------------------------------------------------------
-        // BASIC CRUD — Sprint 1-3
-        // ---------------------------------------------------------
+        
 
         public Exercise ReadExercise(int id)
         {
@@ -118,9 +111,6 @@ namespace WorkoutManagement.DAL
         }
 
 
-        // ---------------------------------------------------------
-        // SPRINT 4 — EAGER LOADING METHODS
-        // ---------------------------------------------------------
 
         public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         {
@@ -131,11 +121,7 @@ namespace WorkoutManagement.DAL
         {
             throw new NotImplementedException();
         }
-
-
-        // ---------------------------------------------------------
-        // SPRINT 4 — RELATIONSHIP MANAGEMENT
-        // ---------------------------------------------------------
+        
 
         public void CreateWorkoutExercise(WorkoutExercise workoutExercise)
         {

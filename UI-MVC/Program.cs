@@ -6,22 +6,18 @@ using WorkoutManagement.DAL.EF;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1️⃣ MVC activeren
 builder.Services.AddControllersWithViews();
 builder.Services.AddLiveMonitoring();
 
 
-// 2️⃣ DbContext registreren (SQLite)
 builder.Services.AddDbContext<WorkoutDbContext>(options =>
     options.UseSqlite("Data Source=WorkoutManagement.db"));
 
-// 3️⃣ Repository + Manager (Dependency Injection)
 builder.Services.AddScoped<IRepository, Repository>();
 builder.Services.AddScoped<IManager, Manager>();
 
 var app = builder.Build();
 
-// 4️⃣ Database aanmaken + seeden
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<WorkoutDbContext>();
@@ -47,7 +43,6 @@ app.UseRouting();
 app.UseAndMapLiveMonitoring();
 app.UseAuthorization();
 
-// 6️⃣ Default route → Workout/Index
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

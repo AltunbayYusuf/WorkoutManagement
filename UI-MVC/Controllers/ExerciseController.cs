@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
-using WorkoutManagement.BL.Domain;
 
 public class ExerciseController : Controller
 {
@@ -11,7 +10,6 @@ public class ExerciseController : Controller
         _manager = manager;
     }
 
-    // /Exercise/Details/5
     public IActionResult Details(int id)
     {
         var exercise = _manager.GetExercise(id);

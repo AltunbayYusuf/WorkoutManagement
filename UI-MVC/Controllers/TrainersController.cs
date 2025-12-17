@@ -15,7 +15,6 @@ namespace UI_MVC.Controllers.Api
             _manager = manager;
         }
 
-        // GET: /api/trainers
         [HttpGet]
         public IActionResult GetAll()
         {
@@ -23,7 +22,6 @@ namespace UI_MVC.Controllers.Api
             return Ok(trainers);
         }
 
-        // POST: /api/trainers
         [HttpPost]
         public IActionResult Create([FromBody] Trainer trainer)
         {

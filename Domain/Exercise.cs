@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 
 namespace WorkoutManagement.BL.Domain;
@@ -9,20 +8,20 @@ public class Exercise
     
     [Required]
     [MinLength(2)]
-    public string Name { get; set; }           // string
+    public string Name { get; set; }          
     
     [Required]
     public int Sets { get; set; } // int
     
     [Required]
-    public int Repetitions { get; set; }        // int
+    public int Repetitions { get; set; }       
     
     [Range(1, 5)]
     public int? DifficultyLevel { get; set; }
 
     
     [Required]
-    public WorkoutType WorkoutType { get; set; } // workout type
+    public WorkoutType WorkoutType { get; set; }
     
     public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
     
@@ -39,7 +38,6 @@ public class Exercise
         WorkoutExercises = new List<WorkoutExercise>(); // NIEUW
     }
 
-    // ToString methode
     public override string ToString()
     {
         string difficulty = DifficultyLevel.HasValue ? DifficultyLevel.ToString() : "N/A";

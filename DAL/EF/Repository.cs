@@ -12,7 +12,6 @@ namespace WorkoutManagement.DAL.EF
             _context = context;
         }
 
-        // CREATE
         public void CreateExercise(Exercise exercise)
         {
             _context.Exercises.Add(exercise);
@@ -25,7 +24,6 @@ namespace WorkoutManagement.DAL.EF
             _context.SaveChanges();
         }
 
-        // READ SINGLE
         public Exercise ReadExercise(int id)
         {
             return _context.Exercises
@@ -40,7 +38,6 @@ namespace WorkoutManagement.DAL.EF
                 .FirstOrDefault(w => w.Id == id);
         }
 
-        // READ ALL
         public IEnumerable<Exercise> ReadAllExercises()
         {
             return _context.Exercises
@@ -55,7 +52,6 @@ namespace WorkoutManagement.DAL.EF
                 .ToList();
         }
 
-        // FILTERS
         public IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType)
         {
             return _context.Workouts
@@ -92,11 +88,7 @@ namespace WorkoutManagement.DAL.EF
                 .Where(e => e.Repetitions == repetition)
                 .ToList();
         }
-
-
-        // ----------------------------------------
-        // SPRINT 4 — EAGER LOADING
-        // ----------------------------------------
+        
 
         public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         {
@@ -115,11 +107,7 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .ToList();
         }
-
-
-        // ----------------------------------------
-        // SPRINT 4 — RELATIONSHIP MANAGEMENT
-        // ----------------------------------------
+        
 
         public void CreateWorkoutExercise(WorkoutExercise workoutExercise)
         {
