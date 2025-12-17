@@ -274,3 +274,94 @@ Inzicht in Entity Framework Core database queries
 Dit maakt het mogelijk om de communicatie tussen webapplicatie
 en databank live te volgen tijdens het gebruik van de applicatie.
 
+## Sprint 6 – Web API & JavaScript
+
+### GET all trainers
+Request:
+GET /api/trainers
+
+Response:
+```json
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@fit.com",
+    "birthDate": "1985-03-12T00:00:00",
+    "experienceYears": 10,
+    "rating": 4.5,
+    "phoneNumber": null,
+    "workouts": []
+  },
+  {
+    "id": 2,
+    "name": "Sarah Fit",
+    "email": "sarah@fit.com",
+    "birthDate": "1990-07-05T00:00:00",
+    "experienceYears": 7,
+    "rating": 4.2,
+    "phoneNumber": null,
+    "workouts": []
+  },
+  {
+    "id": 3,
+    "name": "Mike Strong",
+    "email": "mike@fit.com",
+    "birthDate": "1982-11-20T00:00:00",
+    "experienceYears": 15,
+    "rating": 4.8,
+    "phoneNumber": null,
+    "workouts": []
+  },
+  {
+    "id": 4,
+    "name": "Emma Power",
+    "email": "emma@fit.com",
+    "birthDate": "1995-01-08T00:00:00",
+    "experienceYears": 4,
+    "rating": 3.9,
+    "phoneNumber": null,
+    "workouts": []
+  },
+  {
+    "id": 5,
+    "name": "Liam Coach",
+    "email": "liam@fit.com",
+    "birthDate": "1988-06-30T00:00:00",
+    "experienceYears": 9,
+    "rating": 4.1,
+    "phoneNumber": null,
+    "workouts": []
+  }
+]
+```
+
+### POST new trainer
+
+Request:
+POST /api/trainers
+Content-Type: application/json
+
+{
+  "name": "Test Trainer",
+  "email": "test.trainer@mail.com",
+  "birthDate": "1992-05-10",
+  "experienceYears": 5,
+  "rating": 4.3
+}
+
+Response:
+```json
+{
+  "id": 0,
+  "name": "Test Trainer",
+  "email": "test.trainer@mail.com",
+  "birthDate": "1992-05-10T00:00:00",
+  "experienceYears": 5,
+  "rating": 4.3,
+  "phoneNumber": null,
+  "workouts": []
+}
+```
+
+
