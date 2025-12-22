@@ -1,47 +1,57 @@
+@{
+    ViewData["Title"] = "Trainers";
+}
+
 <h1>Trainers</h1>
 
-<button id="reloadBtn" class="btn btn-primary mb-3">
+<button class="btn btn-secondary mb-3" id="reloadBtn">
     Reload trainers
 </button>
 
-<table class="table" id="trainersTable">
+<table class="table">
     <thead>
     <tr>
         <th>Name</th>
         <th>Email</th>
-        <th>Birth date</th>
-        <th>Experience</th>
+        <th>Experience (years)</th>
         <th>Rating</th>
     </tr>
     </thead>
-    <tbody>
-    <!-- JS vult dit -->
+    <tbody id="trainerTable">
+    <!-- JavaScript vult dit -->
     </tbody>
 </table>
 
-<script>
-    async function loadTrainers() {
-        const response = await fetch('/api/trainers');
-        const trainers = await response.json();
+<h2>Add trainer</h2>
 
-        const tbody = document.querySelector('#trainersTable tbody');
-        tbody.innerHTML = '';
+<div class="mb-3">
+    <label>Name</label>
+    <input type="text" id="trainerName" class="form-control" />
+</div>
 
-        trainers.forEach(t => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${t.name}</td>
-                    <td>${t.email}</td>
-                    <td>${new Date(t.birthDate).toLocaleDateString()}</td>
-                    <td>${t.experienceYears} years</td>
-                    <td>${t.rating ?? 'unknown'}</td>
-                </tr>
-            `;
-        });
-    }
+<div class="mb-3">
+    <label>Email</label>
+    <input type="email" id="trainerEmail" class="form-control" />
+</div>
 
-    document.getElementById('reloadBtn')
-        .addEventListener('click', loadTrainers);
+<div class="mb-3">
+    <label>Birth date</label>
+    <input type="date" id="trainerBirthDate" class="form-control" />
+</div>
 
-    loadTrainers();
-</script>
+<div class="mb-3">
+    <label>Experience (years)</label>
+    <input type="number" id="trainerExperience" class="form-control" />
+</div>
+
+<div class="mb-3">
+    <label>Rating</label>
+    <input type="number" step="0.1" id="trainerRating" class="form-control" />
+</div>
+
+<button class="btn btn-primary" id="addTrainerBtn">
+    Add trainer
+</button>
+
+<!-- 🔗 KOPPELPUNT VOOR JAVASCRIPT -->
+<div id="trainers-page"></div>
