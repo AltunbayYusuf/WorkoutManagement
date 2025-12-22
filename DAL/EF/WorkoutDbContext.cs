@@ -53,7 +53,8 @@ namespace WorkoutManagement.DAL.EF
                 .HasMany(t => t.Workouts)
                 .WithOne(w => w.Trainer)
                 .HasForeignKey(w => w.TrainerId)
-                .IsRequired();
+                .IsRequired(false);
+
 
         }
 

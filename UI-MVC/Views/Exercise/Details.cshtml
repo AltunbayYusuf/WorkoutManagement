@@ -1,4 +1,4 @@
-@model WorkoutManagement.BL.Domain.Exercise
+@model WorkoutManagement.UI_MVC.Models.ExerciseDetailsViewModel
 
 @{
     ViewData["Title"] = "Exercise Details";
@@ -8,23 +8,23 @@
 
 <dl class="row">
     <dt class="col-sm-2">Name</dt>
-    <dd class="col-sm-10">@Model.Name</dd>
+    <dd class="col-sm-10">@Model.Exercise.Name</dd>
 
     <dt class="col-sm-2">Sets</dt>
-    <dd class="col-sm-10">@Model.Sets</dd>
+    <dd class="col-sm-10">@Model.Exercise.Sets</dd>
 
     <dt class="col-sm-2">Repetitions</dt>
-    <dd class="col-sm-10">@Model.Repetitions</dd>
+    <dd class="col-sm-10">@Model.Exercise.Repetitions</dd>
 
     <dt class="col-sm-2">Difficulty</dt>
     <dd class="col-sm-10">
-        @(Model.DifficultyLevel.HasValue
-            ? Model.DifficultyLevel.ToString()
+        @(Model.Exercise.DifficultyLevel.HasValue
+            ? Model.Exercise.DifficultyLevel.ToString()
             : "unknown")
     </dd>
 
     <dt class="col-sm-2">Workout Type</dt>
-    <dd class="col-sm-10">@Model.WorkoutType</dd>
+    <dd class="col-sm-10">@Model.Exercise.WorkoutType</dd>
 </dl>
 
 <a asp-controller="Workout"
@@ -32,33 +32,73 @@
    class="btn btn-secondary mt-3">
     ← Back to workouts
 </a>
+
 <hr />
 
 <h2>Workouts containing this exercise</h2>
 
-<table class="table" id="workoutsTable">
-    <thead>
+@if (!Model.WorkoutsContainingExercise.Any())
+{
+    <p>This exercise is not part of any workout.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
         <tr>
             <th>Name</th>
             <th>Type</th>
             <th>Duration</th>
         </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+        </thead>
+        <tbody>
+        @foreach (var w in Model.WorkoutsContainingExercise)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Workout"
+                       asp-action="Details"
+                       asp-route-id="@w.Id">
+                        @w.Name
+                    </a>
+                </td>
+                <td>@w.WorkoutType</td>
+                <td>@($"{w.Duration:0.##} h")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<hr />
 
 <h3>Add this exercise to a workout</h3>
 
-<div class="mb-3">
-    <label for="workoutSelect" class="form-label">Workout</label>
-    <select id="workoutSelect" class="form-select"></select>
-</div>
+<form asp-action="AddToWorkout" method="post">
+    @Html.AntiForgeryToken()
 
-<div class="mb-3">
-    <label for="orderInput" class="form-label">Order</label>
-    <input type="number" id="orderInput" class="form-control" value="1" min="1" />
-</div>
+    <input type="hidden" name="exerciseId" value="@Model.Exercise.Id" />
 
+    <div class="mb-3">
+        <label class="form-label">Workout</label>
+        <select name="selectedWorkoutId" class="form-select" required>
+            @foreach (var w in Model.AllWorkouts)
+            {
+                <option value="@w.Id">@w.Name</option>
+            }
+        </select>
+    </div>
 
+    <div class="mb-3">
+        <label class="form-label">Order</label>
+        <input type="number"
+               name="order"
+               class="form-control"
+               value="1"
+               min="1" />
+    </div>
 
-
+    <button type="submit" class="btn btn-primary">
+        Add to workout
+    </button>
+</form>

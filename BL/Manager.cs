@@ -120,15 +120,37 @@ namespace WorkoutManagement.BL
 
         public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
         {
-            var we = new WorkoutExercise
+            // 1. Haal alle WorkoutExercises van deze workout op
+            var workoutExercises =
+                _repository.ReadWorkoutExercisesOfWorkout(workoutId)
+                    .OrderBy(we => we.Order)
+                    .ToList();
+
+            // 2. Zorg dat order binnen bereik valt
+            if (order < 1)
+                order = 1;
+
+            if (order > workoutExercises.Count + 1)
+                order = workoutExercises.Count + 1;
+
+            // 3. Schuif alles met order >= opgegeven order
+            foreach (var we in workoutExercises.Where(we => we.Order >= order))
+            {
+                we.Order++;
+            }
+
+            // 4. Voeg nieuwe koppeling toe
+            var newWorkoutExercise = new WorkoutExercise
             {
                 WorkoutId = workoutId,
                 ExerciseId = exerciseId,
                 Order = order
             };
 
-            _repository.CreateWorkoutExercise(we);
+            _repository.CreateWorkoutExercise(newWorkoutExercise);
         }
+
+
 
         public void RemoveExerciseFromWorkout(int workoutId, int exerciseId)
         {

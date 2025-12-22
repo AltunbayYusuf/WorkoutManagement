@@ -21,7 +21,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<WorkoutDbContext>();
-    bool created = context.CreateDatabase(false);
+    bool created = context.CreateDatabase(true);
 
     if (created)
     {

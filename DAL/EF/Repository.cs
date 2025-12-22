@@ -165,6 +165,13 @@ namespace WorkoutManagement.DAL.EF
             _context.Trainers.Add(trainer);
             _context.SaveChanges();
         }
+        public IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId)
+        {
+            return _context.WorkoutExercises
+                .Where(we => we.WorkoutId == workoutId)
+                .ToList();
+        }
+
 
 
     }

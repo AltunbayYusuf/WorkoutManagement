@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
+using WorkoutManagement.UI_MVC.Models;
+
 
 public class ExerciseController : Controller
 {
@@ -19,6 +21,24 @@ public class ExerciseController : Controller
             return NotFound();
         }
 
-        return View(exercise);
+        var vm = new ExerciseDetailsViewModel
+        {
+            Exercise = exercise,
+            WorkoutsContainingExercise = _manager.GetWorkoutsOfExercise(id),
+            AllWorkouts = _manager.GetAllWorkouts()
+        };
+
+        return View(vm);
     }
+    
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult AddToWorkout(int exerciseId, int selectedWorkoutId, int order)
+    {
+        _manager.AddExerciseToWorkout(selectedWorkoutId, exerciseId, order);
+
+        return RedirectToAction("Details", new { id = exerciseId });
+    }
+
+
 }
