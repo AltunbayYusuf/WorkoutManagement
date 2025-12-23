@@ -241,8 +241,8 @@ HTTP/1.1 201 Created
 
 ### Veel-op-veel relatie via API en JavaScript
 
-De veel-op-veel relatie tussen Workout en Exercise wordt in sprint 6
-beheerd via een REST API en JavaScript op de detailpagina van een Exercise.
+De veel-op-veel relatie tussen Workout en Exercise wordt beheerd via een REST API.
+De relatie wordt server-side verwerkt met Entity Framework Core.
 
 Functionaliteit:
 
