@@ -29,7 +29,6 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// 5️⃣ Middleware pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

@@ -12,17 +12,7 @@ namespace WorkoutManagement.BL
         {
             _repository = repository;
         }
-
-        public Exercise GetExercise(int id)
-        {
-            return _repository.ReadExercise(id);
-        }
-
-        public Workout GetWorkout(int id)
-        {
-            return _repository.ReadWorkout(id);
-        }
-
+        
         public IEnumerable<Exercise> GetAllExercises()
         {
             return _repository.ReadAllExercises();
@@ -81,20 +71,14 @@ namespace WorkoutManagement.BL
             return trainer;
         }
         
-        public IEnumerable<Workout> GetWorkoutOfWorkoutType(WorkoutType workoutType)
-        {
-            return _repository.ReadWorkoutOfWorkoutType(workoutType);
-        }
+        
 
         public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double duration)
         {
             return _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
         }
 
-        public IEnumerable<Exercise> GetExerciseByRepetition(int repetition)
-        {
-            return _repository.ReadExerciseByRepetition(repetition);
-        }
+        
         
 
         public IEnumerable<Workout> GetAllWorkoutsWithExercises()
@@ -120,26 +104,22 @@ namespace WorkoutManagement.BL
 
         public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
         {
-            // 1. Haal alle WorkoutExercises van deze workout op
             var workoutExercises =
                 _repository.ReadWorkoutExercisesOfWorkout(workoutId)
                     .OrderBy(we => we.Order)
                     .ToList();
 
-            // 2. Zorg dat order binnen bereik valt
             if (order < 1)
                 order = 1;
 
             if (order > workoutExercises.Count + 1)
                 order = workoutExercises.Count + 1;
 
-            // 3. Schuif alles met order >= opgegeven order
             foreach (var we in workoutExercises.Where(we => we.Order >= order))
             {
                 we.Order++;
             }
 
-            // 4. Voeg nieuwe koppeling toe
             var newWorkoutExercise = new WorkoutExercise
             {
                 WorkoutId = workoutId,
@@ -161,5 +141,10 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadExercisesOfWorkout(workoutId);
         }
+        public Exercise GetExerciseWithWorkouts(int id)
+        {
+            return _repository.ReadExerciseWithWorkouts(id);
+        }
+
     }
 }

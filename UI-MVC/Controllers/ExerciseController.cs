@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
 using WorkoutManagement.UI_MVC.Models;
 
-
 public class ExerciseController : Controller
 {
     private readonly IManager _manager;
@@ -14,7 +13,8 @@ public class ExerciseController : Controller
 
     public IActionResult Details(int id)
     {
-        var exercise = _manager.GetExercise(id);
+        // ✅ 1 query: Exercise + Workouts
+        var exercise = _manager.GetExerciseWithWorkouts(id);
 
         if (exercise == null)
         {
@@ -24,7 +24,10 @@ public class ExerciseController : Controller
         var vm = new ExerciseDetailsViewModel
         {
             Exercise = exercise,
-            WorkoutsContainingExercise = _manager.GetWorkoutsOfExercise(id),
+
+            WorkoutsContainingExercise =
+                exercise.WorkoutExercises.Select(we => we.Workout),
+
             AllWorkouts = _manager.GetAllWorkouts()
         };
 
@@ -39,6 +42,4 @@ public class ExerciseController : Controller
 
         return RedirectToAction("Details", new { id = exerciseId });
     }
-
-
 }

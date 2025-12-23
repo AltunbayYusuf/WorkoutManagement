@@ -1,8 +1,5 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
-
-    /* =====================================================
-       TRAINERS PAGINA – READ ONLY
-    ====================================================== */
+    
     const trainersPage = document.getElementById("trainers-page");
     if (!trainersPage) return;
 

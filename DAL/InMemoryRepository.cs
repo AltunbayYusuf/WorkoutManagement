@@ -109,6 +109,12 @@ namespace WorkoutManagement.DAL
         {
             return Exercises.Where(e => e.Repetitions == repetition);
         }
+        
+        public Exercise ReadExerciseWithWorkouts(int id)
+        {
+            return Exercises.FirstOrDefault(e => e.Id == id);
+        }
+
 
 
 
@@ -160,6 +166,7 @@ namespace WorkoutManagement.DAL
         {
             throw new NotImplementedException();
         }
+        
 
         
 

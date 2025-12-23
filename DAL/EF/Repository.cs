@@ -171,6 +171,16 @@ namespace WorkoutManagement.DAL.EF
                 .Where(we => we.WorkoutId == workoutId)
                 .ToList();
         }
+        
+        public Exercise ReadExerciseWithWorkouts(int id)
+        {
+            return _context.Exercises
+                .Include(e => e.WorkoutExercises)
+                .ThenInclude(we => we.Workout)
+                .AsNoTracking()
+                .FirstOrDefault(e => e.Id == id);
+        }
+
 
 
 

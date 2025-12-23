@@ -4,8 +4,6 @@ namespace WorkoutManagement.DAL
 {
     public interface IRepository
     {
-        Exercise ReadExercise(int id);
-        Workout ReadWorkout(int id);
 
         IEnumerable<Exercise> ReadAllExercises();
         IEnumerable<Workout> ReadAllWorkouts();
@@ -13,9 +11,7 @@ namespace WorkoutManagement.DAL
         void CreateExercise(Exercise exercise);
         void CreateWorkout(Workout workout);
 
-        IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType);
         IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration);
-        IEnumerable<Exercise> ReadExerciseByRepetition(int repetition);
 
         IEnumerable<Workout> ReadAllWorkoutsWithExercises();
         IEnumerable<Exercise> ReadAllExercisesWithWorkouts();
@@ -29,6 +25,8 @@ namespace WorkoutManagement.DAL
         void CreateTrainer(Trainer trainer);
         IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId);
         IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId);
+        Exercise ReadExerciseWithWorkouts(int id);
+
 
 
 
