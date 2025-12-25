@@ -1,4 +1,4 @@
-@model WorkoutManagement.UI_MVC.Models.ExerciseDetailsViewModel
+@model UI_MVC.Models.ExerciseDetailsViewModel
 
 @{
     ViewData["Title"] = "Exercise Details";
@@ -33,7 +33,7 @@
     ← Back to workouts
 </a>
 
-<hr />
+<hr/>
 
 <h2>Workouts containing this exercise</h2>
 
@@ -70,7 +70,7 @@ else
     </table>
 }
 
-<hr />
+<hr/>
 
 <h3>Add this exercise to a workout</h3>
 
@@ -84,7 +84,7 @@ else
 <form asp-action="AddToWorkout" method="post">
     @Html.AntiForgeryToken()
 
-    <input type="hidden" name="exerciseId" value="@Model.Exercise.Id" />
+    <input type="hidden" name="exerciseId" value="@Model.Exercise.Id"/>
 
     <div class="mb-3">
         <label class="form-label">Workout</label>
@@ -102,7 +102,7 @@ else
                name="order"
                class="form-control"
                value="1"
-               min="1" />
+               min="1"/>
     </div>
 
     <button type="submit" class="btn btn-primary">

@@ -24,20 +24,6 @@ namespace WorkoutManagement.DAL.EF
             _context.SaveChanges();
         }
 
-        public Exercise ReadExercise(int id)
-        {
-            return _context.Exercises
-                .AsNoTracking()
-                .FirstOrDefault(e => e.Id == id);
-        }
-
-        public Workout ReadWorkout(int id)
-        {
-            return _context.Workouts
-                .AsNoTracking()
-                .FirstOrDefault(w => w.Id == id);
-        }
-
         public IEnumerable<Exercise> ReadAllExercises()
         {
             return _context.Exercises
@@ -49,14 +35,6 @@ namespace WorkoutManagement.DAL.EF
         {
             return _context.Workouts
                 .AsNoTracking()
-                .ToList();
-        }
-
-        public IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType)
-        {
-            return _context.Workouts
-                .AsNoTracking()
-                .Where(w => w.WorkoutType == workoutType)
                 .ToList();
         }
 
@@ -77,25 +55,16 @@ namespace WorkoutManagement.DAL.EF
 
             return q.ToList();
         }
-        
+
         public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         {
             return _context.Workouts
                 .Include(w => w.WorkoutExercises)
-                    .ThenInclude(we => we.Exercise)
+                .ThenInclude(we => we.Exercise)
                 .AsNoTracking()
                 .ToList();
         }
 
-        public IEnumerable<Exercise> ReadAllExercisesWithWorkouts()
-        {
-            return _context.Exercises
-                .Include(e => e.WorkoutExercises)
-                    .ThenInclude(we => we.Workout)
-                .AsNoTracking()
-                .ToList();
-        }
-        
 
         public void CreateWorkoutExercise(WorkoutExercise workoutExercise)
         {
@@ -124,6 +93,7 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .ToList();
         }
+
         public Workout ReadWorkoutWithExercises(int id)
         {
             return _context.Workouts
@@ -132,7 +102,7 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .FirstOrDefault(w => w.Id == id);
         }
-        
+
         public IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId)
         {
             return _context.WorkoutExercises
@@ -142,7 +112,7 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .ToList();
         }
-        
+
         public IEnumerable<Trainer> ReadAllTrainers()
         {
             return _context.Trainers.AsNoTracking().ToList();
@@ -153,13 +123,14 @@ namespace WorkoutManagement.DAL.EF
             _context.Trainers.Add(trainer);
             _context.SaveChanges();
         }
+
         public IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId)
         {
             return _context.WorkoutExercises
                 .Where(we => we.WorkoutId == workoutId)
                 .ToList();
         }
-        
+
         public Exercise ReadExerciseWithWorkouts(int id)
         {
             return _context.Exercises
@@ -168,9 +139,5 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .FirstOrDefault(e => e.Id == id);
         }
-
-
-
-
     }
 }

@@ -17,7 +17,6 @@ namespace WorkoutManagement.DAL
 
         private static void Seed()
         {
-            // --- Exercises ---
             AddExercise(new Exercise("Dumbell Incline Chest Press", 3, 12, 5, WorkoutType.Push));
             AddExercise(new Exercise("Machine Chest Press", 3, 12, 2, WorkoutType.Push));
             AddExercise(new Exercise("Machine Chest Fly", 3, 12, 3, WorkoutType.Push));
@@ -32,7 +31,6 @@ namespace WorkoutManagement.DAL
             AddExercise(new Exercise("Leg Curl", 3, 12, 3, WorkoutType.Legs));
             AddExercise(new Exercise("Calf Raise", 2, 10, 2, WorkoutType.Legs));
 
-            // --- Workouts ---
             AddWorkout(new Workout("Push Day Gym", "Gym machines + barbell focus", 2, WorkoutType.Push));
             AddWorkout(new Workout("Pull Day", "Full pull routine", 1.5, WorkoutType.Pull));
             AddWorkout(new Workout("Leg Day", "Leg day with long rests", 1.75, WorkoutType.Legs));
@@ -51,7 +49,7 @@ namespace WorkoutManagement.DAL
             exercise.WorkoutExercises = new List<WorkoutExercise>();
             Exercises.Add(exercise);
         }
-        
+
         public IEnumerable<Exercise> ReadAllExercises()
         {
             return Exercises;
@@ -88,25 +86,17 @@ namespace WorkoutManagement.DAL
 
             return result;
         }
-        
+
         public Exercise ReadExerciseWithWorkouts(int id)
         {
             return Exercises.FirstOrDefault(e => e.Id == id);
         }
 
 
-
-
         public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         {
             throw new NotImplementedException();
         }
-
-        public IEnumerable<Exercise> ReadAllExercisesWithWorkouts()
-        {
-            throw new NotImplementedException();
-        }
-        
 
         public void CreateWorkoutExercise(WorkoutExercise workoutExercise)
         {
@@ -122,12 +112,12 @@ namespace WorkoutManagement.DAL
         {
             throw new NotImplementedException();
         }
-        
+
         public Workout ReadWorkoutWithExercises(int id)
         {
             return Workouts.FirstOrDefault(w => w.Id == id);
         }
-        
+
         public IEnumerable<Trainer> ReadAllTrainers()
         {
             throw new NotImplementedException();
@@ -137,18 +127,15 @@ namespace WorkoutManagement.DAL
         {
             throw new NotImplementedException();
         }
+
         public IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId)
         {
             throw new NotImplementedException();
         }
+
         public IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId)
         {
             throw new NotImplementedException();
         }
-        
-
-        
-
-
     }
 }

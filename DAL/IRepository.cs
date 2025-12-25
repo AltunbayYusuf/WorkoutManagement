@@ -4,7 +4,6 @@ namespace WorkoutManagement.DAL
 {
     public interface IRepository
     {
-
         IEnumerable<Exercise> ReadAllExercises();
         IEnumerable<Workout> ReadAllWorkouts();
 
@@ -19,15 +18,11 @@ namespace WorkoutManagement.DAL
         void DeleteWorkoutExercise(int workoutId, int exerciseId);
         IEnumerable<Exercise> ReadExercisesOfWorkout(int workoutId);
         Workout ReadWorkoutWithExercises(int id);
-        
+
         IEnumerable<Trainer> ReadAllTrainers();
         void CreateTrainer(Trainer trainer);
         IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId);
         IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId);
         Exercise ReadExerciseWithWorkouts(int id);
-
-
-
-
     }
 }

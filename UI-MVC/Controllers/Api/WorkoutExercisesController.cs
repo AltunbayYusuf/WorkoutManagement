@@ -28,6 +28,5 @@ namespace UI_MVC.Controllers.Api
             _manager.AddExerciseToWorkout(dto.WorkoutId, dto.ExerciseId, dto.Order);
             return Ok();
         }
-
     }
 }

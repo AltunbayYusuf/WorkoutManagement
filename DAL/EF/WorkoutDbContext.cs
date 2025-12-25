@@ -23,12 +23,9 @@ namespace WorkoutManagement.DAL.EF
             if (!optionsBuilder.IsConfigured)
             {
                 optionsBuilder
-                    .UseSqlite("Data Source=WorkoutManagement.db")  // .db in solution root
+                    .UseSqlite("Data Source=WorkoutManagement.db")
                     .EnableSensitiveDataLogging()
-                    .UseLoggerFactory(LoggerFactory.Create(builder =>
-                    {
-                        builder.AddDebug();
-                    }))
+                    .UseLoggerFactory(LoggerFactory.Create(builder => { builder.AddDebug(); }))
                     .LogTo(message => Debug.WriteLine(message), LogLevel.Information);
             }
         }
@@ -54,8 +51,6 @@ namespace WorkoutManagement.DAL.EF
                 .WithOne(w => w.Trainer)
                 .HasForeignKey(w => w.TrainerId)
                 .IsRequired(false);
-
-
         }
 
         public bool CreateDatabase(bool deleteIfExists)
@@ -64,7 +59,7 @@ namespace WorkoutManagement.DAL.EF
             {
                 Database.EnsureDeleted();
             }
-            
+
             return Database.EnsureCreated();
         }
     }

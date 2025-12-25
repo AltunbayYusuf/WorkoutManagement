@@ -12,7 +12,7 @@ namespace WorkoutManagement.BL
         {
             _repository = repository;
         }
-        
+
         public IEnumerable<Exercise> GetAllExercises()
         {
             return _repository.ReadAllExercises();
@@ -27,7 +27,7 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadAllTrainers();
         }
-        
+
 
         public Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType type)
         {
@@ -70,16 +70,13 @@ namespace WorkoutManagement.BL
             _repository.CreateTrainer(trainer);
             return trainer;
         }
-        
-        
+
 
         public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double duration)
         {
             return _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
         }
 
-        
-        
 
         public IEnumerable<Workout> GetAllWorkoutsWithExercises()
         {
@@ -95,7 +92,7 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadWorkoutsOfExercise(exerciseId);
         }
-        
+
 
         public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
         {
@@ -132,8 +129,6 @@ namespace WorkoutManagement.BL
         }
 
 
-
-
         public void RemoveExerciseFromWorkout(int workoutId, int exerciseId)
         {
             _repository.DeleteWorkoutExercise(workoutId, exerciseId);
@@ -143,10 +138,10 @@ namespace WorkoutManagement.BL
         {
             return _repository.ReadExercisesOfWorkout(workoutId);
         }
+
         public Exercise GetExerciseWithWorkouts(int id)
         {
             return _repository.ReadExerciseWithWorkouts(id);
         }
-
     }
 }

@@ -6,5 +6,4 @@ public enum WorkoutType
     Pull,
     Legs,
     Shoulders
-    
 }

@@ -15,7 +15,7 @@ namespace UI_MVC.Controllers.Api
             _manager = manager;
         }
 
-        
+
         [HttpGet]
         public IActionResult GetAll()
         {

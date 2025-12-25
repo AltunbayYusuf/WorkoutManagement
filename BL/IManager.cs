@@ -4,7 +4,6 @@ namespace WorkoutManagement.BL
 {
     public interface IManager
     {
-
         IEnumerable<Exercise> GetAllExercises();
         IEnumerable<Workout> GetAllWorkouts();
 
@@ -19,13 +18,10 @@ namespace WorkoutManagement.BL
         void RemoveExerciseFromWorkout(int workoutId, int exerciseId);
         IEnumerable<Exercise> GetExercisesOfWorkout(int workoutId);
         Workout GetWorkoutWithExercises(int id);
-        
+
         IEnumerable<Trainer> GetAllTrainers();
         Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating);
         IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId);
         Exercise GetExerciseWithWorkouts(int id);
-
-
-        
     }
 }

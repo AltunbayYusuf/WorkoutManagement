@@ -5,26 +5,19 @@ namespace WorkoutManagement.BL.Domain;
 
 public class Exercise
 {
-    
-    [Required]
-    [MinLength(2)]
-    public string Name { get; set; }          
-    
-    [Required]
-    public int Sets { get; set; } 
-    
-    [Required]
-    public int Repetitions { get; set; }       
-    
-    [Range(1, 5)]
-    public int? DifficultyLevel { get; set; }
+    [Required] [MinLength(2)] public string Name { get; set; }
 
-    
-    [Required]
-    public WorkoutType WorkoutType { get; set; }
-    
+    [Required] public int Sets { get; set; }
+
+    [Required] public int Repetitions { get; set; }
+
+    [Range(1, 5)] public int? DifficultyLevel { get; set; }
+
+
+    [Required] public WorkoutType WorkoutType { get; set; }
+
     public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
-    
+
     public int Id { get; set; }
 
     public Exercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType workoutType)

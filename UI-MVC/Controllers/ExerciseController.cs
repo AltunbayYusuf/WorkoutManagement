@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
-using WorkoutManagement.UI_MVC.Models;
+using UI_MVC.Models;
+
+namespace UI_MVC.Controllers;
 
 public class ExerciseController : Controller
 {
@@ -32,7 +34,7 @@ public class ExerciseController : Controller
 
         return View(vm);
     }
-    
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult AddToWorkout(int exerciseId, int selectedWorkoutId, int order)
@@ -48,5 +50,4 @@ public class ExerciseController : Controller
 
         return RedirectToAction("Details", new { id = exerciseId });
     }
-
 }
