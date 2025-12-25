@@ -74,6 +74,13 @@ else
 
 <h3>Add this exercise to a workout</h3>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["Error"]
+    </div>
+}
+
 <form asp-action="AddToWorkout" method="post">
     @Html.AntiForgeryToken()
 

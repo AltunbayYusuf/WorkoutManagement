@@ -37,8 +37,16 @@ public class ExerciseController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult AddToWorkout(int exerciseId, int selectedWorkoutId, int order)
     {
-        _manager.AddExerciseToWorkout(selectedWorkoutId, exerciseId, order);
+        try
+        {
+            _manager.AddExerciseToWorkout(selectedWorkoutId, exerciseId, order);
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["Error"] = ex.Message;
+        }
 
         return RedirectToAction("Details", new { id = exerciseId });
     }
+
 }

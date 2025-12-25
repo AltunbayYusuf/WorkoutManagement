@@ -99,10 +99,16 @@ namespace WorkoutManagement.BL
 
         public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
         {
-            var workoutExercises =
-                _repository.ReadWorkoutExercisesOfWorkout(workoutId)
-                    .OrderBy(we => we.Order)
-                    .ToList();
+            var workoutExercises = _repository
+                .ReadWorkoutExercisesOfWorkout(workoutId)
+                .ToList();
+
+            if (workoutExercises.Any(we => we.ExerciseId == exerciseId))
+            {
+                throw new InvalidOperationException(
+                    "This exercise is already part of the selected workout."
+                );
+            }
 
             if (order < 1)
                 order = 1;
@@ -124,6 +130,7 @@ namespace WorkoutManagement.BL
 
             _repository.CreateWorkoutExercise(newWorkoutExercise);
         }
+
 
 
 
