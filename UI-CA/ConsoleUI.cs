@@ -3,8 +3,8 @@ using System.Globalization;
 using WorkoutManagement.BL;
 using WorkoutManagement.BL.Domain;
 
-namespace WorkoutManagement.UI_CA
-{
+namespace WorkoutManagement.UI.CA;
+
     class ConsoleUi
     {
         private bool _continueRunning = true;
@@ -83,7 +83,6 @@ namespace WorkoutManagement.UI_CA
             }
         }
 
-        // ---------------- MENU ----------------
 
         private void ShowMenu()
         {
@@ -107,7 +106,6 @@ namespace WorkoutManagement.UI_CA
             _continueRunning = false;
         }
 
-        // ---------------- SHOW ----------------
 
         private void ShowAllExercises()
         {
@@ -158,7 +156,6 @@ namespace WorkoutManagement.UI_CA
                 Console.WriteLine(FormatWorkoutBasic(workout));
         }
 
-        // ---------------- ADD ----------------
 
         private void AddExercise()
         {
@@ -209,7 +206,6 @@ namespace WorkoutManagement.UI_CA
             } while (!valid);
         }
 
-        // ---------------- RELATIONSHIPS ----------------
 
         private void AddExerciseToWorkout()
         {
@@ -258,7 +254,6 @@ namespace WorkoutManagement.UI_CA
         }
 
 
-        // ---------------- HELPERS ----------------
 
         private int ReadInt(string message)
         {
@@ -291,4 +286,4 @@ namespace WorkoutManagement.UI_CA
             return type;
         }
     }
-}
+

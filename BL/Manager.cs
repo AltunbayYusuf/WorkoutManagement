@@ -86,11 +86,6 @@ namespace WorkoutManagement.BL
             return _repository.ReadAllWorkoutsWithExercises();
         }
 
-        public IEnumerable<Exercise> GetAllExercisesWithWorkouts()
-        {
-            return _repository.ReadAllExercisesWithWorkouts();
-        }
-
         public Workout GetWorkoutWithExercises(int id)
         {
             return _repository.ReadWorkoutWithExercises(id);

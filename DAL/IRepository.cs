@@ -14,7 +14,6 @@ namespace WorkoutManagement.DAL
         IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration);
 
         IEnumerable<Workout> ReadAllWorkoutsWithExercises();
-        IEnumerable<Exercise> ReadAllExercisesWithWorkouts();
 
         void CreateWorkoutExercise(WorkoutExercise workoutExercise);
         void DeleteWorkoutExercise(int workoutId, int exerciseId);

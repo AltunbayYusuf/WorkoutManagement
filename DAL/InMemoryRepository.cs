@@ -52,17 +52,6 @@ namespace WorkoutManagement.DAL
             Exercises.Add(exercise);
         }
         
-
-        public Exercise ReadExercise(int id)
-        {
-            return Exercises.FirstOrDefault(e => e.Id == id);
-        }
-
-        public Workout ReadWorkout(int id)
-        {
-            return Workouts.FirstOrDefault(w => w.Id == id);
-        }
-
         public IEnumerable<Exercise> ReadAllExercises()
         {
             return Exercises;
@@ -87,11 +76,6 @@ namespace WorkoutManagement.DAL
             Workouts.Add(workout);
         }
 
-        public IEnumerable<Workout> ReadWorkoutOfWorkoutType(WorkoutType workoutType)
-        {
-            return Workouts.Where(w => w.WorkoutType == workoutType);
-        }
-
         public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration)
         {
             IEnumerable<Workout> result = Workouts;
@@ -103,11 +87,6 @@ namespace WorkoutManagement.DAL
                 result = result.Where(w => w.Duration == duration);
 
             return result;
-        }
-
-        public IEnumerable<Exercise> ReadExerciseByRepetition(int repetition)
-        {
-            return Exercises.Where(e => e.Repetitions == repetition);
         }
         
         public Exercise ReadExerciseWithWorkouts(int id)

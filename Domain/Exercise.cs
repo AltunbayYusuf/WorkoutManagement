@@ -11,7 +11,7 @@ public class Exercise
     public string Name { get; set; }          
     
     [Required]
-    public int Sets { get; set; } // int
+    public int Sets { get; set; } 
     
     [Required]
     public int Repetitions { get; set; }       
@@ -35,7 +35,7 @@ public class Exercise
         DifficultyLevel = difficultyLevel;
         WorkoutType = workoutType;
 
-        WorkoutExercises = new List<WorkoutExercise>(); // NIEUW
+        WorkoutExercises = new List<WorkoutExercise>();
     }
 
     public override string ToString()

@@ -64,8 +64,7 @@ namespace WorkoutManagement.DAL.EF
             {
                 Database.EnsureDeleted();
             }
-
-            // True = database aangemaakt, False = bestond al
+            
             return Database.EnsureCreated();
         }
     }

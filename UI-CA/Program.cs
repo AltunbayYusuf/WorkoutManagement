@@ -1,7 +1,7 @@
 ﻿using WorkoutManagement.BL;
 using WorkoutManagement.DAL;
 using WorkoutManagement.DAL.EF;
-using WorkoutManagement.UI_CA;
+using WorkoutManagement.UI.CA;
 using Microsoft.EntityFrameworkCore;
 
 var optionsBuilder = new DbContextOptionsBuilder<WorkoutDbContext>();

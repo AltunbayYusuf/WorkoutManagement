@@ -13,7 +13,6 @@ public class ExerciseController : Controller
 
     public IActionResult Details(int id)
     {
-        // ✅ 1 query: Exercise + Workouts
         var exercise = _manager.GetExerciseWithWorkouts(id);
 
         if (exercise == null)

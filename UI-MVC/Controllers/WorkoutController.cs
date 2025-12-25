@@ -1,7 +1,8 @@
 ﻿    using Microsoft.AspNetCore.Mvc;
     using WorkoutManagement.BL;
-    using WorkoutManagement.UI_MVC.Models;
+    using UI_MVC.Models;
 
+    namespace UI_MVC.Controllers;
     public class WorkoutController : Controller
     {
         private readonly IManager _manager;

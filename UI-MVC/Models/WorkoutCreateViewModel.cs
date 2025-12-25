@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using WorkoutManagement.BL.Domain;
 
-namespace WorkoutManagement.UI_MVC.Models;
+namespace UI_MVC.Models;
 
 public class WorkoutCreateViewModel
 {

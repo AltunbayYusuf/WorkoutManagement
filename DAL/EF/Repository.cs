@@ -77,19 +77,7 @@ namespace WorkoutManagement.DAL.EF
 
             return q.ToList();
         }
-
-
-
-
-        public IEnumerable<Exercise> ReadExerciseByRepetition(int repetition)
-        {
-            return _context.Exercises
-                .AsNoTracking()
-                .Where(e => e.Repetitions == repetition)
-                .ToList();
-        }
         
-
         public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         {
             return _context.Workouts
