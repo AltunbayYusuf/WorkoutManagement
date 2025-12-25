@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
+using UI_MVC.Models.Dto;
 
 namespace UI_MVC.Controllers.Api
 {
@@ -14,10 +15,21 @@ namespace UI_MVC.Controllers.Api
             _manager = manager;
         }
 
+        
         [HttpGet]
         public IActionResult GetAll()
         {
-            return Ok(_manager.GetAllWorkouts());
+            var workouts = _manager.GetAllWorkouts()
+                .Select(w => new WorkoutDto
+                {
+                    Id = w.Id,
+                    Name = w.Name,
+                    Description = w.Description,
+                    Duration = w.Duration,
+                    WorkoutType = w.WorkoutType
+                });
+
+            return Ok(workouts);
         }
     }
 }

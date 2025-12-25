@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
-using WorkoutManagement.BL.Domain;
+using UI_MVC.Models.Dto;
 
 namespace UI_MVC.Controllers.Api
 {
@@ -23,10 +23,11 @@ namespace UI_MVC.Controllers.Api
         }
 
         [HttpPost]
-        public IActionResult AddExerciseToWorkout([FromBody] WorkoutExercise we)
+        public IActionResult AddExerciseToWorkout([FromBody] WorkoutExerciseDto dto)
         {
-            _manager.AddExerciseToWorkout(we.WorkoutId, we.ExerciseId, we.Order);
+            _manager.AddExerciseToWorkout(dto.WorkoutId, dto.ExerciseId, dto.Order);
             return Ok();
         }
+
     }
 }

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
-using WorkoutManagement.BL.Domain;
+using UI_MVC.Models.Dto;
 
 namespace UI_MVC.Controllers.Api
 {
@@ -15,28 +15,49 @@ namespace UI_MVC.Controllers.Api
             _manager = manager;
         }
 
+        // GET: api/trainers
         [HttpGet]
         public IActionResult GetAll()
         {
-            var trainers = _manager.GetAllTrainers();
+            var trainers = _manager.GetAllTrainers()
+                .Select(t => new TrainerDto
+                {
+                    Id = t.Id,
+                    Name = t.Name,
+                    Email = t.Email,
+                    ExperienceYears = t.ExperienceYears,
+                    Rating = t.Rating
+                });
+
             return Ok(trainers);
         }
 
+        // POST: api/trainers
         [HttpPost]
-        public IActionResult Create([FromBody] Trainer trainer)
+        public IActionResult Create([FromBody] CreateTrainerDto dto)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            _manager.AddTrainer(
-                trainer.Name,
-                trainer.Email,
-                trainer.BirthDate,
-                trainer.ExperienceYears,
-                trainer.Rating
+            var createdTrainer = _manager.AddTrainer(
+                dto.Name,
+                dto.Email,
+                dto.BirthDate,
+                dto.ExperienceYears,
+                dto.Rating
             );
 
-            return Created("", trainer);
+            var result = new TrainerDto
+            {
+                Id = createdTrainer.Id,
+                Name = createdTrainer.Name,
+                Email = createdTrainer.Email,
+                ExperienceYears = createdTrainer.ExperienceYears,
+                Rating = createdTrainer.Rating
+            };
+
+            return CreatedAtAction(
+                nameof(GetAll),
+                new { id = result.Id },
+                result
+            );
         }
     }
 }
