@@ -51,6 +51,8 @@ namespace UI_MVC.Controllers.Api
                 Name = createdTrainer.Name,
                 Email = createdTrainer.Email,
                 ExperienceYears = createdTrainer.ExperienceYears,
+                BirthDate = createdTrainer.BirthDate,
+                PhoneNumber = createdTrainer.PhoneNumber,
                 Rating = createdTrainer.Rating
             };
 

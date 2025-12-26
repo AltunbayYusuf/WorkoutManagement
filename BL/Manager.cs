@@ -92,7 +92,6 @@ public class Manager : IManager
 
     public void AddExerciseToWorkout(int workoutId, int exerciseId)
     {
-        // ✅ Check: bestaat workout?
         if (!_repository.WorkoutExists(workoutId))
             throw new ArgumentException("Selected workout does not exist.");
 
