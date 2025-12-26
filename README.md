@@ -27,6 +27,13 @@ bestaande uit meerdere entiteiten en relaties.
 Elke entiteit bevat meerdere properties van verschillende types
 (string, int, double, enum en nullable property) en een `ToString()`-methode.
 De gebruiker kan gegevens raadplegen via een consolemenu.
+De consoleapplicatie bevat seed data met meerdere workouts, exercises en trainers.
+Via het menu kan de gebruiker:
+- Alle workouts opvragen
+- Workouts filteren op naam (verplicht) en duur (optioneel)
+- Alle exercises opvragen
+- Exercises filteren op meerdere criteria
+
 
 ### UML-diagram
 
@@ -61,6 +68,38 @@ classDiagram
 ```
 
 ---
+
+## Sprint 2 – N-Layer Architectuur & Validatie
+
+In sprint 2 werd de consoleapplicatie herwerkt volgens de N-layer architectuur.
+
+### Architectuur
+
+De solution werd opgesplitst in volgende lagen:
+- **UI-CA**: Console applicatie (presentation layer)
+- **BL**: Business logic via Manager-klasse
+- **DAL**: Data access via Repository
+- **Domain**: Domeinmodel en validatie
+
+### Repositories & Managers
+
+- `IRepository` en `InMemoryRepository` geïmplementeerd
+- `IManager` en `Manager` klasse toegevoegd
+- UI-CA communiceert enkel met de Manager (geen directe data access)
+
+### Validatie
+
+- Validatie via DataAnnotations
+- Minstens 5 validatie-attributen gebruikt
+- Custom validatie geïmplementeerd via `IValidatableObject`
+- Validatie gebeurt in de Manager vóór data wordt toegevoegd
+
+### Console-uitbreiding
+
+- Toevoegen van nieuwe workouts
+- Toevoegen van nieuwe exercises
+- Validatiefouten worden opgevangen en opnieuw bevraagd
+
 
 ## Sprint 3 – Entity Framework Core (deel 1)
 
@@ -112,6 +151,9 @@ FROM "Workouts" AS "w"
 
 In sprint 4 werd de veel-op-veel relatie verder uitgewerkt volgens scenario 2
 via een tussenentiteit zonder eigen Id.
+De relaties tussen entiteiten werden expliciet gedefinieerd via de Fluent API
+in `OnModelCreating`. Eager loading wordt gebruikt om gerelateerde data
+op te halen via Entity Framework Core.
 
 ### Veel-op-veel relatie
 
@@ -178,6 +220,15 @@ met **Workout als hoofdentiteit**.
 
 ### Technisch
 
+### UI-vereisten
+
+- Aangepaste titelbalk: *Workout Management*
+- Navigatiemenu verwijst naar Workout Index
+- Details-links op Index-pagina
+- Enum-waarden worden als tekst weergegeven
+- Nullable velden tonen een vervangtekst
+- Footer bevat de naam van de student
+
 * ASP.NET Core MVC
 * Strongly typed views
 * ViewModels voor formulieren
@@ -217,8 +268,9 @@ Voor sprint 6 werden meerdere API-controllers toegevoegd:
 * `/api/workouts`
 * `/api/workoutexercises`
 
-Deze endpoints worden aangesproken vanuit JavaScript en geven data
-terug in JSON-formaat.
+JavaScript wordt gebruikt om trainers dynamisch op te halen en om
+de veel-op-veel relatie tussen workouts en exercises te beheren via
+de REST API.
 
 #### Voorbeeld API request
 
@@ -353,7 +405,7 @@ Content-Type: application/json
 Response:
 ```json
 {
-  "id": 0,
+  "id": 6,
   "name": "Test Trainer",
   "email": "test.trainer@mail.com",
   "birthDate": "1992-05-10T00:00:00",
