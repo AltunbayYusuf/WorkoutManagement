@@ -151,12 +151,32 @@ class ConsoleUi
         Console.Write("Enter (part of) a workout name or leave blank: ");
         string name = Console.ReadLine();
 
-        double duration = ReadDouble("Enter duration (e.g. 1.5) or leave blank: ");
-        var workouts = _imanager.GetAllWorkoutsByNameOrDuration(name, duration);
+        Console.Write("Enter duration (e.g. 1.5) or leave blank: ");
+        string durationInput = Console.ReadLine();
 
-        foreach (var workout in workouts)
-            Console.WriteLine(FormatWorkoutBasic(workout));
+        double? duration = null;
+        if (!string.IsNullOrWhiteSpace(durationInput) &&
+            double.TryParse(durationInput, NumberStyles.Any, CultureInfo.InvariantCulture, out double d))
+        {
+            duration = d;
+        }
+
+        var workouts = _imanager
+            .GetAllWorkoutsByNameOrDuration(name, duration)
+            .ToList();  
+
+        if (!workouts.Any())
+        {
+            Console.WriteLine("No workouts found.");
+        }
+        else
+        {
+            foreach (var workout in workouts)
+                Console.WriteLine(FormatWorkoutBasic(workout));
+        }
     }
+
+
 
 
     private void AddExercise()

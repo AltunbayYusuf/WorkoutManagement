@@ -72,10 +72,11 @@ namespace WorkoutManagement.BL
         }
 
 
-        public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double duration)
+        public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double? duration)
         {
             return _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
         }
+
 
 
         public IEnumerable<Workout> GetAllWorkoutsWithExercises()

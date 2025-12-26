@@ -38,23 +38,19 @@ namespace WorkoutManagement.DAL.EF
                 .ToList();
         }
 
-        public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration)
+        public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double? duration)
         {
-            IQueryable<Workout> q = _context.Workouts.AsNoTracking();
+            var query = _context.Workouts.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(name))
-            {
-                string n = name.Trim().ToLower();
-                q = q.Where(w => w.Name.ToLower().Contains(n));
-            }
+                query = query.Where(w => w.Name.Contains(name));
 
-            if (duration > 0)
-            {
-                q = q.Where(w => w.Duration == duration);
-            }
+            if (duration.HasValue)
+                query = query.Where(w => w.Duration == duration.Value);
 
-            return q.ToList();
+            return query.ToList();
         }
+
 
         public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         {

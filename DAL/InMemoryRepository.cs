@@ -74,18 +74,19 @@ namespace WorkoutManagement.DAL
             Workouts.Add(workout);
         }
 
-        public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration)
+        public IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double? duration)
         {
             IEnumerable<Workout> result = Workouts;
 
             if (!string.IsNullOrWhiteSpace(name))
                 result = result.Where(w => w.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
 
-            if (duration > 0)
-                result = result.Where(w => w.Duration == duration);
+            if (duration.HasValue)
+                result = result.Where(w => w.Duration == duration.Value);
 
             return result;
         }
+
 
         public Exercise ReadExerciseWithWorkouts(int id)
         {

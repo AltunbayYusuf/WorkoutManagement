@@ -10,8 +10,8 @@ namespace WorkoutManagement.DAL
         void CreateExercise(Exercise exercise);
         void CreateWorkout(Workout workout);
 
-        IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double duration);
-
+        IEnumerable<Workout> ReadAllWorkoutsByNameOrDuration(string name, double? duration);
+        
         IEnumerable<Workout> ReadAllWorkoutsWithExercises();
 
         void CreateWorkoutExercise(WorkoutExercise workoutExercise);
