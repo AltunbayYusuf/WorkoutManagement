@@ -41,7 +41,8 @@ namespace UI_MVC.Controllers.Api
                 dto.Email,
                 dto.BirthDate,
                 dto.ExperienceYears,
-                dto.Rating
+                dto.Rating,
+                dto.PhoneNumber
             );
 
             var result = new TrainerDto

@@ -13,4 +13,6 @@ public class CreateTrainerDto
     [Range(0, 50)] public int ExperienceYears { get; set; }
 
     [Range(0, 5)] public double Rating { get; set; }
+    
+    public string? PhoneNumber { get; set; }
 }

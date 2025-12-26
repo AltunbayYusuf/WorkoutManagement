@@ -20,7 +20,9 @@ namespace WorkoutManagement.BL
         Workout GetWorkoutWithExercises(int id);
 
         IEnumerable<Trainer> GetAllTrainers();
-        Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating);
+
+        Trainer AddTrainer(string name, string email, DateTime birthDate,int experienceYears, double rating, string? phoneNumber);
+
         IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId);
         Exercise GetExerciseWithWorkouts(int id);
     }

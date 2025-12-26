@@ -53,7 +53,14 @@ public class Manager : IManager
         return workout;
     }
 
-    public Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
+    public Trainer AddTrainer(
+        string name,
+        string email,
+        DateTime birthDate,
+        int experienceYears,
+        double rating,
+        string? phoneNumber
+    )
     {
         var trainer = new Trainer
         {
@@ -61,13 +68,15 @@ public class Manager : IManager
             Email = email,
             BirthDate = birthDate,
             ExperienceYears = experienceYears,
-            Rating = rating
+            Rating = rating,
+            PhoneNumber = phoneNumber
         };
 
         Validate(trainer);
         _repository.CreateTrainer(trainer);
         return trainer;
     }
+
 
     public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double? duration)
         => _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
