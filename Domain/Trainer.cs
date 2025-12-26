@@ -18,19 +18,6 @@ public class Trainer
 
     public string? PhoneNumber { get; set; }
 
-    public ICollection<Workout> Workouts { get; set; } = new List<Workout>();
-
-    public Trainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
-    {
-        Name = name;
-        Email = email;
-        BirthDate = birthDate;
-        ExperienceYears = experienceYears;
-        Rating = rating;
-    }
-
-    public override string ToString()
-    {
-        return $"{Name} ({Email}) – {ExperienceYears} years experience, Rating: {Rating}/5";
-    }
+    public ICollection<Workout> Workouts { get; set; }
+        = new List<Workout>();
 }

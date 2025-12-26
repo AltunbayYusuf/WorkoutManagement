@@ -9,7 +9,7 @@ public class WorkoutCreateViewModel
     [StringLength(100, MinimumLength = 2)]
     public string Name { get; set; } = "";
 
-    [StringLength(500)] public string? Description { get; set; }
+    [Required] [StringLength(500)] public string Description { get; set; } = "";
 
     [Range(0.1, 24)] public double Duration { get; set; }
 

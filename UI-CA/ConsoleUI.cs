@@ -24,7 +24,24 @@ class ConsoleUi
     private static string FormatWorkoutBasic(Workout workout)
     {
         return
-            $"Name: {workout.Name}\tDescription: {workout.Description}\tDuration: {workout.Duration}h\tType: {workout.WorkoutType}";
+            $"Name: {workout.Name}\tDescription: {workout.Description}\tDuration: {workout.Duration:0.##}h\tType: {workout.WorkoutType}";
+    }
+
+    // 🔽 NIEUW – zoals Sami
+    private static void PrintWorkoutWithExercises(Workout workout)
+    {
+        Console.WriteLine($"{workout.Name} ({workout.WorkoutType}) - {workout.Duration:0.##}h");
+
+        if (workout.WorkoutExercises == null || !workout.WorkoutExercises.Any())
+        {
+            Console.WriteLine("    No exercises.");
+            return;
+        }
+
+        foreach (var we in workout.WorkoutExercises.OrderBy(x => x.Order))
+        {
+            Console.WriteLine($"    Exercise: {we.Exercise.Name}");
+        }
     }
 
     public void Run()
@@ -47,35 +64,27 @@ class ConsoleUi
                 case 0:
                     Exit();
                     return;
-
                 case 1:
                     ShowAllExercises();
                     break;
-
                 case 2:
                     ShowExercisesByWorkoutType();
                     break;
-
                 case 3:
                     ShowAllWorkoutsWithExercises();
                     break;
-
                 case 4:
                     ShowWorkoutsByNameOrDuration();
                     break;
-
                 case 5:
                     AddExercise();
                     break;
-
                 case 6:
                     AddWorkout();
                     break;
-
                 case 7:
                     AddExerciseToWorkout();
                     break;
-
                 case 8:
                     RemoveExerciseFromWorkout();
                     break;
@@ -84,7 +93,6 @@ class ConsoleUi
             Thread.Sleep(700);
         }
     }
-
 
     private void ShowMenu()
     {
@@ -107,7 +115,6 @@ class ConsoleUi
         Console.WriteLine("Bye! Until next time! :)");
         _continueRunning = false;
     }
-
 
     private void ShowAllExercises()
     {
@@ -138,12 +145,14 @@ class ConsoleUi
         }
     }
 
+    // 🔧 AANGEPAST
     private void ShowAllWorkoutsWithExercises()
     {
         Console.WriteLine("All workouts (with exercises)");
         Console.WriteLine("==============================");
+
         foreach (var workout in _imanager.GetAllWorkoutsWithExercises())
-            Console.WriteLine(workout);
+            PrintWorkoutWithExercises(workout);
     }
 
     private void ShowWorkoutsByNameOrDuration()
@@ -163,7 +172,7 @@ class ConsoleUi
 
         var workouts = _imanager
             .GetAllWorkoutsByNameOrDuration(name, duration)
-            .ToList();  
+            .ToList();
 
         if (!workouts.Any())
         {
@@ -175,9 +184,6 @@ class ConsoleUi
                 Console.WriteLine(FormatWorkoutBasic(workout));
         }
     }
-
-
-
 
     private void AddExercise()
     {
@@ -228,26 +234,32 @@ class ConsoleUi
         } while (!valid);
     }
 
-
     private void AddExerciseToWorkout()
     {
-        Console.WriteLine("Available workouts:");
-        foreach (var w in _imanager.GetAllWorkouts())
-            Console.WriteLine($"[{w.Id}] {w.Name}");
+        try
+        {
+            Console.WriteLine("Available workouts:");
+            foreach (var w in _imanager.GetAllWorkouts())
+                Console.WriteLine($"[{w.Id}] {w.Name}");
 
-        Console.WriteLine();
+            Console.WriteLine();
 
-        Console.WriteLine("Available exercises:");
-        foreach (var e in _imanager.GetAllExercises())
-            Console.WriteLine($"[{e.Id}] {e.Name}");
+            Console.WriteLine("Available exercises:");
+            foreach (var e in _imanager.GetAllExercises())
+                Console.WriteLine($"[{e.Id}] {e.Name}");
 
-        Console.WriteLine();
+            Console.WriteLine();
 
-        int workoutId = ReadInt("Choose workout ID: ");
-        int exerciseId = ReadInt("Choose exercise ID: ");
+            int workoutId = ReadInt("Choose workout ID: ");
+            int exerciseId = ReadInt("Choose exercise ID: ");
 
-        _imanager.AddExerciseToWorkout(workoutId, exerciseId);
-        Console.WriteLine("Exercise added to workout.");
+            _imanager.AddExerciseToWorkout(workoutId, exerciseId);
+            Console.WriteLine("Exercise added to workout.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
+        }
     }
 
 

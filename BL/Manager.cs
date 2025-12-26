@@ -2,147 +2,131 @@
 using WorkoutManagement.BL.Domain;
 using WorkoutManagement.DAL;
 
-namespace WorkoutManagement.BL
+namespace WorkoutManagement.BL;
+
+public class Manager : IManager
 {
-    public class Manager : IManager
+    private readonly IRepository _repository;
+
+    public Manager(IRepository repository)
     {
-        private readonly IRepository _repository;
+        _repository = repository;
+    }
 
-        public Manager(IRepository repository)
+    public IEnumerable<Exercise> GetAllExercises()
+        => _repository.ReadAllExercises();
+
+    public IEnumerable<Workout> GetAllWorkouts()
+        => _repository.ReadAllWorkouts();
+
+    public IEnumerable<Trainer> GetAllTrainers()
+        => _repository.ReadAllTrainers();
+
+    public Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType type)
+    {
+        var exercise = new Exercise
         {
-            _repository = repository;
-        }
+            Name = name,
+            Sets = sets,
+            Repetitions = repetitions,
+            DifficultyLevel = difficultyLevel,
+            WorkoutType = type
+        };
 
-        public IEnumerable<Exercise> GetAllExercises()
+        Validate(exercise);
+        _repository.CreateExercise(exercise);
+        return exercise;
+    }
+
+    public Workout AddWorkout(string name, string description, double duration, WorkoutType type)
+    {
+        var workout = new Workout
         {
-            return _repository.ReadAllExercises();
-        }
+            Name = name,
+            Description = description,
+            Duration = duration,
+            WorkoutType = type
+        };
 
-        public IEnumerable<Workout> GetAllWorkouts()
+        Validate(workout);
+        _repository.CreateWorkout(workout);
+        return workout;
+    }
+
+    public Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
+    {
+        var trainer = new Trainer
         {
-            return _repository.ReadAllWorkouts();
-        }
+            Name = name,
+            Email = email,
+            BirthDate = birthDate,
+            ExperienceYears = experienceYears,
+            Rating = rating
+        };
 
-        public IEnumerable<Trainer> GetAllTrainers()
+        Validate(trainer);
+        _repository.CreateTrainer(trainer);
+        return trainer;
+    }
+
+    public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double? duration)
+        => _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
+
+    public IEnumerable<Workout> GetAllWorkoutsWithExercises()
+        => _repository.ReadAllWorkoutsWithExercises();
+
+    public Workout GetWorkoutWithExercises(int id)
+        => _repository.ReadWorkoutWithExercises(id);
+
+    public IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId)
+        => _repository.ReadWorkoutsOfExercise(exerciseId);
+
+    public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
+    {
+        var workout = _repository.ReadWorkoutWithExercises(workoutId);
+        if (workout == null)
+            throw new ArgumentException("Selected workout does not exist.");
+
+        var exercise = _repository.ReadAllExercises()
+            .FirstOrDefault(e => e.Id == exerciseId);
+        if (exercise == null)
+            throw new ArgumentException("Selected exercise does not exist.");
+
+        var workoutExercises = _repository
+            .ReadWorkoutExercisesOfWorkout(workoutId)
+            .ToList();
+
+        if (workoutExercises.Any(we => we.ExerciseId == exerciseId))
+            throw new InvalidOperationException("This exercise is already part of the selected workout.");
+
+        if (order < 1) order = 1;
+        if (order > workoutExercises.Count + 1) order = workoutExercises.Count + 1;
+
+        foreach (var we in workoutExercises.Where(we => we.Order >= order))
+            we.Order++;
+
+        _repository.CreateWorkoutExercise(new WorkoutExercise
         {
-            return _repository.ReadAllTrainers();
-        }
+            WorkoutId = workoutId,
+            ExerciseId = exerciseId,
+            Order = order
+        });
+    }
 
 
-        public Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType type)
-        {
-            var exercise = new Exercise(name, sets, repetitions, difficultyLevel, type);
+    public void RemoveExerciseFromWorkout(int workoutId, int exerciseId)
+        => _repository.DeleteWorkoutExercise(workoutId, exerciseId);
 
-            var context = new ValidationContext(exercise);
-            var results = new List<ValidationResult>();
+    public IEnumerable<Exercise> GetExercisesOfWorkout(int workoutId)
+        => _repository.ReadExercisesOfWorkout(workoutId);
 
-            if (!Validator.TryValidateObject(exercise, context, results, true))
-                throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
+    public Exercise GetExerciseWithWorkouts(int id)
+        => _repository.ReadExerciseWithWorkouts(id);
 
-            _repository.CreateExercise(exercise);
-            return exercise;
-        }
-
-        public Workout AddWorkout(string name, string description, double duration, WorkoutType type)
-        {
-            var workout = new Workout(name, description, duration, type);
-
-            var context = new ValidationContext(workout);
-            var results = new List<ValidationResult>();
-
-            if (!Validator.TryValidateObject(workout, context, results, true))
-                throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
-
-            _repository.CreateWorkout(workout);
-            return workout;
-        }
-
-        public Trainer AddTrainer(string name, string email, DateTime birthDate, int experienceYears, double rating)
-        {
-            var trainer = new Trainer(name, email, birthDate, experienceYears, rating);
-
-            var context = new ValidationContext(trainer);
-            var results = new List<ValidationResult>();
-
-            if (!Validator.TryValidateObject(trainer, context, results, true))
-                throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
-
-            _repository.CreateTrainer(trainer);
-            return trainer;
-        }
-
-
-        public IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double? duration)
-        {
-            return _repository.ReadAllWorkoutsByNameOrDuration(name, duration);
-        }
-
-
-
-        public IEnumerable<Workout> GetAllWorkoutsWithExercises()
-        {
-            return _repository.ReadAllWorkoutsWithExercises();
-        }
-
-        public Workout GetWorkoutWithExercises(int id)
-        {
-            return _repository.ReadWorkoutWithExercises(id);
-        }
-
-        public IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId)
-        {
-            return _repository.ReadWorkoutsOfExercise(exerciseId);
-        }
-
-
-        public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
-        {
-            var workoutExercises = _repository
-                .ReadWorkoutExercisesOfWorkout(workoutId)
-                .ToList();
-
-            if (workoutExercises.Any(we => we.ExerciseId == exerciseId))
-            {
-                throw new InvalidOperationException(
-                    "This exercise is already part of the selected workout."
-                );
-            }
-
-            if (order < 1)
-                order = 1;
-
-            if (order > workoutExercises.Count + 1)
-                order = workoutExercises.Count + 1;
-
-            foreach (var we in workoutExercises.Where(we => we.Order >= order))
-            {
-                we.Order++;
-            }
-
-            var newWorkoutExercise = new WorkoutExercise
-            {
-                WorkoutId = workoutId,
-                ExerciseId = exerciseId,
-                Order = order
-            };
-
-            _repository.CreateWorkoutExercise(newWorkoutExercise);
-        }
-
-
-        public void RemoveExerciseFromWorkout(int workoutId, int exerciseId)
-        {
-            _repository.DeleteWorkoutExercise(workoutId, exerciseId);
-        }
-
-        public IEnumerable<Exercise> GetExercisesOfWorkout(int workoutId)
-        {
-            return _repository.ReadExercisesOfWorkout(workoutId);
-        }
-
-        public Exercise GetExerciseWithWorkouts(int id)
-        {
-            return _repository.ReadExerciseWithWorkouts(id);
-        }
+    private static void Validate(object obj)
+    {
+        var results = new List<ValidationResult>();
+        if (!Validator.TryValidateObject(obj, new ValidationContext(obj), results, true))
+            throw new ValidationException(string.Join("\n", results.Select(r => r.ErrorMessage)));
     }
 }

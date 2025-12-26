@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
 using UI_MVC.Models;
 
@@ -46,13 +47,21 @@ public class WorkoutController : Controller
             return View(vm);
         }
 
-        var workout = _manager.AddWorkout(
-            vm.Name,
-            vm.Description,
-            vm.Duration,
-            vm.WorkoutType
-        );
+        try
+        {
+            var workout = _manager.AddWorkout(
+                vm.Name,
+                vm.Description,
+                vm.Duration,
+                vm.WorkoutType
+            );
 
-        return RedirectToAction("Details", new { id = workout.Id });
+            return RedirectToAction("Details", new { id = workout.Id });
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return View(vm);
+        }
     }
 }
