@@ -150,6 +150,5 @@ namespace WorkoutManagement.DAL.EF
             => (_context.WorkoutExercises
                 .Where(we => we.WorkoutId == workoutId)
                 .Max(we => (int?)we.Order) ?? 0) + 1;
-
     }
 }
