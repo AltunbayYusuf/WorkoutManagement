@@ -291,7 +291,7 @@ Content-Type: application/json
 HTTP/1.1 201 Created
 ```
 
-### Veel-op-veel relatie via API en JavaScript
+### Veel-op-veel relatie
 
 De veel-op-veel relatie tussen Workout en Exercise wordt beheerd via een REST API.
 De relatie wordt server-side verwerkt met Entity Framework Core.
