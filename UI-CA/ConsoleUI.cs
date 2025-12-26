@@ -2,6 +2,7 @@
 using System.Globalization;
 using WorkoutManagement.BL;
 using WorkoutManagement.BL.Domain;
+using WorkoutManagement.UI.CA.Extensions;
 
 namespace WorkoutManagement.UI.CA;
 
@@ -13,34 +14,6 @@ class ConsoleUi
     public ConsoleUi(IManager imanager)
     {
         _imanager = imanager;
-    }
-
-    private static string FormatExercise(Exercise exercise)
-    {
-        return
-            $"Title: {exercise.Name}\tSets: {exercise.Sets}\tReps: {exercise.Repetitions}\tDifficulty: {exercise.DifficultyLevel}\tType: {exercise.WorkoutType}";
-    }
-
-    private static string FormatWorkoutBasic(Workout workout)
-    {
-        return
-            $"Name: {workout.Name}\tDescription: {workout.Description}\tDuration: {workout.Duration:0.##}h\tType: {workout.WorkoutType}";
-    }
-
-    private static void PrintWorkoutWithExercises(Workout workout)
-    {
-        Console.WriteLine($"{workout.Name} ({workout.WorkoutType}) - {workout.Duration:0.##}h");
-
-        if (workout.WorkoutExercises == null || !workout.WorkoutExercises.Any())
-        {
-            Console.WriteLine("    No exercises.");
-            return;
-        }
-
-        foreach (var we in workout.WorkoutExercises.OrderBy(x => x.Order))
-        {
-            Console.WriteLine($"    Exercise: {we.Exercise.Name}");
-        }
     }
 
     public void Run()
@@ -119,8 +92,11 @@ class ConsoleUi
     {
         Console.WriteLine("All exercises");
         Console.WriteLine("==============");
+
         foreach (var exercise in _imanager.GetAllExercises())
-            Console.WriteLine(FormatExercise(exercise));
+        {
+            Console.WriteLine(exercise.GetStringRepresentation());
+        }
     }
 
     private void ShowExercisesByWorkoutType()
@@ -132,11 +108,12 @@ class ConsoleUi
         Console.Write("Choose a workout type: ");
         if (Enum.TryParse(Console.ReadLine(), true, out WorkoutType chosenType))
         {
-            var exercises = _imanager.GetAllExercises()
+            var exercises = _imanager
+                .GetAllExercises()
                 .Where(e => e.WorkoutType == chosenType);
 
-            foreach (var e in exercises)
-                Console.WriteLine(FormatExercise(e));
+            foreach (var exercise in exercises)
+                Console.WriteLine(exercise.GetStringRepresentation());
         }
         else
         {
@@ -150,7 +127,9 @@ class ConsoleUi
         Console.WriteLine("==============================");
 
         foreach (var workout in _imanager.GetAllWorkoutsWithExercises())
-            PrintWorkoutWithExercises(workout);
+        {
+            Console.WriteLine(workout.GetDetailedStringRepresentation());
+        }
     }
 
     private void ShowWorkoutsByNameOrDuration()
@@ -179,7 +158,7 @@ class ConsoleUi
         else
         {
             foreach (var workout in workouts)
-                Console.WriteLine(FormatWorkoutBasic(workout));
+                Console.WriteLine(workout.GetStringRepresentation());
         }
     }
 
@@ -231,7 +210,7 @@ class ConsoleUi
             }
         } while (!valid);
     }
-
+    
     private void AddExerciseToWorkout()
     {
         try
@@ -260,7 +239,6 @@ class ConsoleUi
         }
     }
 
-
     private void RemoveExerciseFromWorkout()
     {
         Console.WriteLine("Available workouts:");
@@ -284,7 +262,7 @@ class ConsoleUi
         _imanager.RemoveExerciseFromWorkout(workoutId, exerciseId);
         Console.WriteLine("Exercise removed from workout.");
     }
-
+    
     private int ReadInt(string message)
     {
         int value;
