@@ -27,7 +27,6 @@ class ConsoleUi
             $"Name: {workout.Name}\tDescription: {workout.Description}\tDuration: {workout.Duration:0.##}h\tType: {workout.WorkoutType}";
     }
 
-    // 🔽 NIEUW – zoals Sami
     private static void PrintWorkoutWithExercises(Workout workout)
     {
         Console.WriteLine($"{workout.Name} ({workout.WorkoutType}) - {workout.Duration:0.##}h");
@@ -145,7 +144,6 @@ class ConsoleUi
         }
     }
 
-    // 🔧 AANGEPAST
     private void ShowAllWorkoutsWithExercises()
     {
         Console.WriteLine("All workouts (with exercises)");

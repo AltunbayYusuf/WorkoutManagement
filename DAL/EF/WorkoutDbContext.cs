@@ -46,7 +46,6 @@ public class WorkoutDbContext : DbContext
             .WithMany(e => e.WorkoutExercises)
             .HasForeignKey(we => we.ExerciseId);
 
-        // ✅ Sprint 4 FIX — expliciete Trainer ↔ Workout relatie
         modelBuilder.Entity<Workout>()
             .HasOne(w => w.Trainer)
             .WithMany(t => t.Workouts)
