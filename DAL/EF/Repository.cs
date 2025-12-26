@@ -135,5 +135,21 @@ namespace WorkoutManagement.DAL.EF
                 .AsNoTracking()
                 .FirstOrDefault(e => e.Id == id);
         }
+        
+        public bool WorkoutExists(int workoutId)
+            => _context.Workouts.Any(w => w.Id == workoutId);
+
+        public bool ExerciseExists(int exerciseId)
+            => _context.Exercises.Any(e => e.Id == exerciseId);
+
+        public bool WorkoutExerciseExists(int workoutId, int exerciseId)
+            => _context.WorkoutExercises
+                .Any(we => we.WorkoutId == workoutId && we.ExerciseId == exerciseId);
+
+        public int GetNextWorkoutExerciseOrder(int workoutId)
+            => (_context.WorkoutExercises
+                .Where(we => we.WorkoutId == workoutId)
+                .Max(we => (int?)we.Order) ?? 0) + 1;
+
     }
 }

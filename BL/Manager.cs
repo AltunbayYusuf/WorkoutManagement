@@ -81,37 +81,28 @@ public class Manager : IManager
     public IEnumerable<Workout> GetWorkoutsOfExercise(int exerciseId)
         => _repository.ReadWorkoutsOfExercise(exerciseId);
 
-    public void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1)
+    public void AddExerciseToWorkout(int workoutId, int exerciseId)
     {
-        var workout = _repository.ReadWorkoutWithExercises(workoutId);
-        if (workout == null)
+        // ✅ Check: bestaat workout?
+        if (!_repository.WorkoutExists(workoutId))
             throw new ArgumentException("Selected workout does not exist.");
 
-        var exercise = _repository.ReadAllExercises()
-            .FirstOrDefault(e => e.Id == exerciseId);
-        if (exercise == null)
+        if (!_repository.ExerciseExists(exerciseId))
             throw new ArgumentException("Selected exercise does not exist.");
 
-        var workoutExercises = _repository
-            .ReadWorkoutExercisesOfWorkout(workoutId)
-            .ToList();
-
-        if (workoutExercises.Any(we => we.ExerciseId == exerciseId))
+        if (_repository.WorkoutExerciseExists(workoutId, exerciseId))
             throw new InvalidOperationException("This exercise is already part of the selected workout.");
 
-        if (order < 1) order = 1;
-        if (order > workoutExercises.Count + 1) order = workoutExercises.Count + 1;
-
-        foreach (var we in workoutExercises.Where(we => we.Order >= order))
-            we.Order++;
+        int nextOrder = _repository.GetNextWorkoutExerciseOrder(workoutId);
 
         _repository.CreateWorkoutExercise(new WorkoutExercise
         {
             WorkoutId = workoutId,
             ExerciseId = exerciseId,
-            Order = order
+            Order = nextOrder
         });
     }
+
 
 
     public void RemoveExerciseFromWorkout(int workoutId, int exerciseId)

@@ -37,11 +37,11 @@ public class ExerciseController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult AddToWorkout(int exerciseId, int selectedWorkoutId, int order)
+    public IActionResult AddToWorkout(int exerciseId, int selectedWorkoutId)
     {
         try
         {
-            _manager.AddExerciseToWorkout(selectedWorkoutId, exerciseId, order);
+            _manager.AddExerciseToWorkout(selectedWorkoutId, exerciseId);
         }
         catch (InvalidOperationException ex)
         {
@@ -50,4 +50,5 @@ public class ExerciseController : Controller
 
         return RedirectToAction("Details", new { id = exerciseId });
     }
+
 }

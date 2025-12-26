@@ -24,5 +24,10 @@ namespace WorkoutManagement.DAL
         IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId);
         IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId);
         Exercise ReadExerciseWithWorkouts(int id);
+        bool WorkoutExists(int workoutId);
+        bool ExerciseExists(int exerciseId);
+        bool WorkoutExerciseExists(int workoutId, int exerciseId);
+        int GetNextWorkoutExerciseOrder(int workoutId);
+
     }
 }

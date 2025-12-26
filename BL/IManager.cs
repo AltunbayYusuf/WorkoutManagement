@@ -14,7 +14,7 @@ namespace WorkoutManagement.BL
 
         IEnumerable<Workout> GetAllWorkoutsWithExercises();
 
-        void AddExerciseToWorkout(int workoutId, int exerciseId, int order = 1);
+        void AddExerciseToWorkout(int workoutId, int exerciseId);
         void RemoveExerciseFromWorkout(int workoutId, int exerciseId);
         IEnumerable<Exercise> GetExercisesOfWorkout(int workoutId);
         Workout GetWorkoutWithExercises(int id);

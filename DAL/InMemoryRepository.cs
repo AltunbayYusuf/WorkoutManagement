@@ -238,4 +238,35 @@ public class InMemoryRepository : IRepository
 
     public IEnumerable<Workout> ReadAllWorkoutsWithExercises()
         => Workouts;
+    
+    public bool WorkoutExists(int workoutId)
+    {
+        return Workouts.Any(w => w.Id == workoutId);
+    }
+
+    public bool ExerciseExists(int exerciseId)
+    {
+        return Exercises.Any(e => e.Id == exerciseId);
+    }
+
+    public bool WorkoutExerciseExists(int workoutId, int exerciseId)
+    {
+        return Workouts
+                   .FirstOrDefault(w => w.Id == workoutId)?
+                   .WorkoutExercises
+                   .Any(we => we.ExerciseId == exerciseId)
+               ?? false;
+    }
+
+    public int GetNextWorkoutExerciseOrder(int workoutId)
+    {
+        var workout = Workouts.FirstOrDefault(w => w.Id == workoutId);
+
+        if (workout == null || workout.WorkoutExercises == null || !workout.WorkoutExercises.Any())
+            return 1;
+
+        return workout.WorkoutExercises.Max(we => we.Order) + 1;
+    }
+
+    
 }

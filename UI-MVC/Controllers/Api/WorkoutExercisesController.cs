@@ -25,7 +25,8 @@ namespace UI_MVC.Controllers.Api
         [HttpPost]
         public IActionResult AddExerciseToWorkout([FromBody] WorkoutExerciseDto dto)
         {
-            _manager.AddExerciseToWorkout(dto.WorkoutId, dto.ExerciseId, dto.Order);
+            _manager.AddExerciseToWorkout(dto.WorkoutId, dto.ExerciseId);
+
             return Ok();
         }
     }
