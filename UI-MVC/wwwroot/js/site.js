@@ -1,5 +1,5 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
-    
+
     const trainersPage = document.getElementById("trainers-page");
     if (!trainersPage) return;
 
@@ -15,6 +15,8 @@
                 <tr>
                     <td>${t.name}</td>
                     <td>${t.email}</td>
+                    <td>${new Date(t.birthDate).toLocaleDateString()}</td>
+                    <td>${t.phoneNumber ?? "—"}</td>
                     <td>${t.experienceYears}</td>
                     <td>${t.rating}</td>
                 </tr>`;

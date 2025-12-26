@@ -24,6 +24,8 @@ namespace UI_MVC.Controllers.Api
                     Id = t.Id,
                     Name = t.Name,
                     Email = t.Email,
+                    BirthDate = t.BirthDate,
+                    PhoneNumber = t.PhoneNumber,
                     ExperienceYears = t.ExperienceYears,
                     Rating = t.Rating
                 });

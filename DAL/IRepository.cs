@@ -22,7 +22,6 @@ namespace WorkoutManagement.DAL
         IEnumerable<Trainer> ReadAllTrainers();
         void CreateTrainer(Trainer trainer);
         IEnumerable<Workout> ReadWorkoutsOfExercise(int exerciseId);
-        IEnumerable<WorkoutExercise> ReadWorkoutExercisesOfWorkout(int workoutId);
         Exercise ReadExerciseWithWorkouts(int id);
         bool WorkoutExists(int workoutId);
         bool ExerciseExists(int exerciseId);

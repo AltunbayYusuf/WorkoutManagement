@@ -131,27 +131,27 @@ public static class DataSeeder
         var t1 = new Trainer
         {
             Name = "John Doe", Email = "john@fit.com", BirthDate = new DateTime(1985, 3, 12), ExperienceYears = 10,
-            Rating = 4.5
+            Rating = 4.5,PhoneNumber = "0471 23 45 67"
         };
         var t2 = new Trainer
         {
             Name = "Sarah Fit", Email = "sarah@fit.com", BirthDate = new DateTime(1990, 7, 5), ExperienceYears = 7,
-            Rating = 4.2
+            Rating = 4.2,PhoneNumber = "0485 91 34 82"
         };
         var t3 = new Trainer
         {
             Name = "Mike Strong", Email = "mike@fit.com", BirthDate = new DateTime(1982, 11, 20), ExperienceYears = 15,
-            Rating = 4.8
+            Rating = 4.8,PhoneNumber = "0492 56 78 10"
         };
         var t4 = new Trainer
         {
             Name = "Emma Power", Email = "emma@fit.com", BirthDate = new DateTime(1995, 1, 8), ExperienceYears = 4,
-            Rating = 3.9
+            Rating = 3.9,PhoneNumber = "0468 77 22 94"
         };
         var t5 = new Trainer
         {
             Name = "Liam Coach", Email = "liam@fit.com", BirthDate = new DateTime(1988, 6, 30), ExperienceYears = 9,
-            Rating = 4.1
+            Rating = 4.1,PhoneNumber = "0479 04 68 31"
         };
 
         context.Trainers.AddRange(t1, t2, t3, t4, t5);
