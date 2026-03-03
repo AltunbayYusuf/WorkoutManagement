@@ -2,10 +2,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using WorkoutManagement.BL.Domain;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
 namespace WorkoutManagement.DAL.EF;
 
-public class WorkoutDbContext : DbContext
+public class WorkoutDbContext : IdentityDbContext
 {
     public DbSet<Exercise> Exercises { get; set; }
     public DbSet<Workout> Workouts { get; set; }
@@ -27,6 +28,7 @@ public class WorkoutDbContext : DbContext
                 .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddDebug()))
                 .LogTo(message => Debug.WriteLine(message), LogLevel.Information);
         }
+        optionsBuilder.LogTo(message => Debug.WriteLine(message), LogLevel.Information);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
