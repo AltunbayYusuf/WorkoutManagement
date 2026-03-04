@@ -1,4 +1,5 @@
 using AspNetCoreLiveMonitoring.Extensions;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WorkoutManagement.BL;
@@ -8,7 +9,7 @@ using WorkoutManagement.DAL.EF;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
-builder.Services.AddRazorPages(); 
+builder.Services.AddRazorPages();
 builder.Services.AddLiveMonitoring();
 
 builder.Services.AddDbContext<WorkoutDbContext>(options =>
@@ -21,6 +22,34 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<WorkoutDbContext>();
 
+// Sprint 7: API moet 401/403 geven i.p.v. redirect naar login/access denied
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        }
+
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        }
+
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+});
+
 builder.Services.AddScoped<IRepository, Repository>();
 builder.Services.AddScoped<IManager, Manager>();
 
@@ -29,11 +58,70 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<WorkoutDbContext>();
-    bool created = context.CreateDatabase(true);
 
-    if (created)
+    await context.Database.EnsureCreatedAsync();
+
+    // Seed domain data enkel als DB leeg is
+    if (!context.Workouts.Any() && !context.Trainers.Any())
     {
         DataSeeder.Seed(context);
+    }
+
+    // Seed roles + users
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+
+    if (!await roleManager.RoleExistsAsync("user"))
+        await roleManager.CreateAsync(new IdentityRole("user"));
+
+    if (!await roleManager.RoleExistsAsync("admin"))
+        await roleManager.CreateAsync(new IdentityRole("admin"));
+
+    var seedUsers = new (string Email, string Password, string Role)[]
+    {
+        ("user1@demo.com",  "User123!",  "user"),
+        ("user2@demo.com",  "User123!",  "user"),
+        ("user3@demo.com",  "User123!",  "user"),
+        ("admin1@demo.com", "Admin123!", "admin"),
+        ("admin2@demo.com", "Admin123!", "admin")
+    };
+
+    foreach (var u in seedUsers)
+    {
+        var existing = await userManager.FindByEmailAsync(u.Email);
+
+        if (existing == null)
+        {
+            var newUser = new IdentityUser { UserName = u.Email, Email = u.Email };
+            var create = await userManager.CreateAsync(newUser, u.Password);
+
+            if (create.Succeeded)
+                await userManager.AddToRoleAsync(newUser, u.Role);
+        }
+        else
+        {
+            if (!await userManager.IsInRoleAsync(existing, u.Role))
+                await userManager.AddToRoleAsync(existing, u.Role);
+        }
+    }
+
+    // Sprint 7: koppel seeded workouts aan een beheerder (user1) als er nog geen owner is
+    var user1 = await userManager.FindByEmailAsync("user1@demo.com");
+    if (user1 != null)
+    {
+        var workoutsWithoutOwner = context.Workouts
+            .Where(w => w.ManagerUserId == null)
+            .ToList();
+
+        if (workoutsWithoutOwner.Count > 0)
+        {
+            foreach (var w in workoutsWithoutOwner)
+            {
+                w.ManagerUserId = user1.Id;
+            }
+
+            await context.SaveChangesAsync();
+        }
     }
 }
 
@@ -57,6 +145,6 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapRazorPages(); 
+app.MapRazorPages();
 
-app.Run();
+await app.RunAsync();

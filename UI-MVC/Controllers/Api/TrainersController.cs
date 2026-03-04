@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
 using UI_MVC.Models.Dto;
+using Microsoft.AspNetCore.Authorization;
 
 namespace UI_MVC.Controllers.Api
 {
@@ -16,6 +17,7 @@ namespace UI_MVC.Controllers.Api
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult GetAll()
         {
             var trainers = _manager.GetAllTrainers()
@@ -34,6 +36,7 @@ namespace UI_MVC.Controllers.Api
         }
 
         [HttpPost]
+        [Authorize(Roles = "admin")]
         public IActionResult Create([FromBody] CreateTrainerDto dto)
         {
             var createdTrainer = _manager.AddTrainer(
@@ -56,11 +59,7 @@ namespace UI_MVC.Controllers.Api
                 Rating = createdTrainer.Rating
             };
 
-            return CreatedAtAction(
-                nameof(GetAll),
-                new { id = result.Id },
-                result
-            );
+            return Ok(result);
         }
     }
 }

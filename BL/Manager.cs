@@ -40,12 +40,19 @@ public class Manager : IManager
 
     public Workout AddWorkout(string name, string description, double duration, WorkoutType type)
     {
+        // backwards compatible
+        return AddWorkout(name, description, duration, type, null);
+    }
+
+    public Workout AddWorkout(string name, string description, double duration, WorkoutType type, string? managerUserId)
+    {
         var workout = new Workout
         {
             Name = name,
             Description = description,
             Duration = duration,
-            WorkoutType = type
+            WorkoutType = type,
+            ManagerUserId = managerUserId
         };
 
         Validate(workout);

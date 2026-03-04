@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using WorkoutManagement.BL;
 using UI_MVC.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace UI_MVC.Controllers;
 
@@ -36,6 +37,7 @@ public class ExerciseController : Controller
     }
 
     [HttpPost]
+    [Authorize]
     [ValidateAntiForgeryToken]
     public IActionResult AddToWorkout(int exerciseId, int selectedWorkoutId)
     {

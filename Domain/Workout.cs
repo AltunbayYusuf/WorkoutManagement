@@ -16,6 +16,8 @@ public class Workout : IValidatableObject
 
     public int? TrainerId { get; set; }
     public Trainer? Trainer { get; set; }
+    
+    public string? ManagerUserId { get; set; }
 
     public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
         = new List<WorkoutExercise>();

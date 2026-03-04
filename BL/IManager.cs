@@ -9,6 +9,7 @@ namespace WorkoutManagement.BL
 
         Exercise AddExercise(string name, int sets, int repetitions, int? difficultyLevel, WorkoutType workoutType);
         Workout AddWorkout(string name, string description, double duration, WorkoutType workoutType);
+        Workout AddWorkout(string name, string description, double duration, WorkoutType workoutType, string? managerUserId);
 
         IEnumerable<Workout> GetAllWorkoutsByNameOrDuration(string name, double? duration);
 
