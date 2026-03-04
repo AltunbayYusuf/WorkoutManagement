@@ -48,6 +48,9 @@ namespace UI_MVC.Controllers.Api
         [Authorize]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateWorkoutDto dto)
         {
+            if (dto == null)
+                return BadRequest("Missing body.");
+
             if (!ModelState.IsValid)
                 return ValidationProblem(ModelState);
 
@@ -60,13 +63,12 @@ namespace UI_MVC.Controllers.Api
             var isOwner = workout.ManagerUserId != null && workout.ManagerUserId == userId;
 
             if (!isAdmin && !isOwner)
-                return Forbid(); // 403
+                return Forbid();
 
-            // update 1 veld (description) = voldoende voor sprint
             workout.Description = dto.Description;
 
             await _context.SaveChangesAsync();
-            return NoContent(); // 204
+            return NoContent();
         }
     }
 }

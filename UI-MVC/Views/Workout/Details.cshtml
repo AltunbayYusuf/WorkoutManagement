@@ -2,16 +2,38 @@
 
 @{
     ViewData["Title"] = "Workout Details";
+    var canEdit = (bool)(ViewBag.CanEdit ?? false);
+    var managerEmail = (string?)ViewBag.ManagerEmail;
 }
 
 <h1>Workout Details</h1>
+
+<div class="mb-3">
+    <strong>Beheerder:</strong> @(string.IsNullOrWhiteSpace(managerEmail) ? "Onbekend" : managerEmail)
+</div>
 
 <dl class="row">
     <dt class="col-sm-2">Name</dt>
     <dd class="col-sm-10">@Model.Name</dd>
 
     <dt class="col-sm-2">Description</dt>
-    <dd class="col-sm-10">@Model.Description</dd>
+    <dd class="col-sm-10">
+        @if (canEdit)
+        {
+            <div class="mb-2">
+                <input id="descInput" class="form-control" value="@Model.Description" />
+                <button id="saveDescBtn" class="btn btn-primary mt-2">Opslaan</button>
+                <div id="saveMsg" class="mt-2"></div>
+            </div>
+        }
+        else
+        {
+            <div>@Model.Description</div>
+            <div class="alert alert-info mt-2">
+                Je kan deze workout niet wijzigen. Enkel de beheerder (zie hierboven) of een admin kan wijzigen.
+            </div>
+        }
+    </dd>
 
     <dt class="col-sm-2">Duration</dt>
     <dd class="col-sm-10">@($"{Model.Duration:0.##} h")</dd>
@@ -60,4 +82,50 @@ else
         }
         </tbody>
     </table>
+}
+
+@section Scripts {
+<script>
+(function () {
+  const btn = document.getElementById("saveDescBtn");
+  if (!btn) return;
+
+  const msg = document.getElementById("saveMsg");
+  const input = document.getElementById("descInput");
+  const workoutId = @Model.Id;
+
+  btn.addEventListener("click", async () => {
+    msg.textContent = "Opslaan...";
+
+    try {
+      const res = await fetch(`/api/workouts/${workoutId}`, {
+        method: "PUT",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ description: input.value })
+      });
+
+      if (res.status === 401) {
+        msg.textContent = "Je bent niet aangemeld (401).";
+        return;
+      }
+
+      if (res.status === 403) {
+        msg.textContent = "Geen toegang (403): enkel beheerder of admin.";
+        return;
+      }
+
+      if (!res.ok) {
+        const text = await res.text();
+        msg.textContent = `Fout (${res.status}): ${text}`;
+        return;
+      }
+
+      msg.textContent = "Opgeslagen ✅";
+    } catch (e) {
+      msg.textContent = "Netwerkfout: " + e;
+    }
+  });
+})();
+</script>
 }

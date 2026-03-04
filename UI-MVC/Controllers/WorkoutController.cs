@@ -43,6 +43,16 @@ public class WorkoutController : Controller
 
         ViewBag.ManagerEmail = managerEmail;
 
+        // Sprint 7: bepaal of de ingelogde user mag wijzigen (owner of admin)
+        var currentUserId = _userManager.GetUserId(User);
+        var isAuthenticated = User.Identity?.IsAuthenticated == true;
+        var isOwner = isAuthenticated
+                      && !string.IsNullOrWhiteSpace(currentUserId)
+                      && currentUserId == workout.ManagerUserId;
+        var isAdmin = isAuthenticated && User.IsInRole("admin");
+
+        ViewBag.CanEdit = isAuthenticated && (isOwner || isAdmin);
+
         return View(workout);
     }
 
