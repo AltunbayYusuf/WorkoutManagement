@@ -416,4 +416,53 @@ Response:
 }
 ```
 
+---
 
+## Sprint 7 – Authentication & API Security
+
+In sprint 7 werd **ASP.NET Core Identity** toegevoegd aan de applicatie.
+Gebruikers kunnen inloggen en krijgen een rol (*user* of *admin*).
+Bepaalde acties zijn enkel toegestaan voor ingelogde gebruikers of admins.
+
+### Gebruikers
+
+De applicatie seedt automatisch volgende testgebruikers:
+
+| Email | Password | Role |
+|------|------|------|
+| user1@demo.com | User123! | user |
+| user2@demo.com | User123! | user |
+| user3@demo.com | User123! | user |
+| admin1@demo.com | Admin123! | admin |
+| admin2@demo.com | Admin123! | admin |
+
+Nieuwe registraties krijgen automatisch de rol **user**.
+
+### API Request – Unauthorized
+
+```http
+PUT /api/workouts/1
+Content-Type: application/json
+
+{
+  "description": "Updated description"
+}
+
+HTTP/1.1 401 Unauthorized
+```
+
+### API Request – Authorized
+
+```http
+PUT /api/workouts/1
+Content-Type: application/json
+Cookie: .AspNetCore.Identity.Application=...
+
+{
+  "description": "Updated description"
+}
+
+HTTP/1.1 204 No Content
+```
+
+De workoutbeschrijving wordt succesvol aangepast.
