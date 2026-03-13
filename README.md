@@ -512,4 +512,5 @@ dotnet test
 
 ### GitLab pipeline
 
-Na de push is de pipeline beschikbaar via de GitLab CI/CD pagina van dit project.
+* [Bekijk hier het 'Tests' tabblad van de geslaagde pipeline](https://gitlab.com/kdg-ti/programmeren-2-dotnet/25-26/isb204/projects/yusuf.altunbay/-/pipelines/2384004488/test_report)
+* [Download hier het Code Coverage HTML rapport](https://gitlab.com/kdg-ti/programmeren-2-dotnet/25-26/isb204/projects/yusuf.altunbay/-/pipelines/2384004488/download)
