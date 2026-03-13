@@ -428,8 +428,8 @@ Bepaalde acties zijn enkel toegestaan voor ingelogde gebruikers of admins.
 
 De applicatie seedt automatisch volgende testgebruikers:
 
-| Email | Password | Role |
-|------|------|------|
+| Email | Wachtwoord | Rol |
+|---|---|---|
 | user1@demo.com | User123! | user |
 | user2@demo.com | User123! | user |
 | user3@demo.com | User123! | user |
@@ -476,6 +476,9 @@ Cookie: .AspNetCore.Identity.Application=...
 
 Response:
 ```json
+HTTP/1.1 201 Created
+Content-Type: application/json
+
 {
   "id": 6,
   "name": "Test Trainer",
