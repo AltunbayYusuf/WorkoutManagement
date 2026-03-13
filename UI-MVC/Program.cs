@@ -22,7 +22,6 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<WorkoutDbContext>();
 
-// Sprint 7: API moet 401/403 geven i.p.v. redirect naar login/access denied
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Events.OnRedirectToLogin = context =>
@@ -61,66 +60,66 @@ using (var scope = app.Services.CreateScope())
 
     await context.Database.EnsureCreatedAsync();
 
-    // Seed domain data enkel als DB leeg is
-    if (!context.Workouts.Any() && !context.Trainers.Any())
+    if (!app.Environment.IsEnvironment("Testing"))
     {
-        DataSeeder.Seed(context);
-    }
-
-    // Seed roles + users
-    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
-
-    if (!await roleManager.RoleExistsAsync("user"))
-        await roleManager.CreateAsync(new IdentityRole("user"));
-
-    if (!await roleManager.RoleExistsAsync("admin"))
-        await roleManager.CreateAsync(new IdentityRole("admin"));
-
-    var seedUsers = new (string Email, string Password, string Role)[]
-    {
-        ("user1@demo.com",  "User123!",  "user"),
-        ("user2@demo.com",  "User123!",  "user"),
-        ("user3@demo.com",  "User123!",  "user"),
-        ("admin1@demo.com", "Admin123!", "admin"),
-        ("admin2@demo.com", "Admin123!", "admin")
-    };
-
-    foreach (var u in seedUsers)
-    {
-        var existing = await userManager.FindByEmailAsync(u.Email);
-
-        if (existing == null)
+        if (!context.Workouts.Any() && !context.Trainers.Any())
         {
-            var newUser = new IdentityUser { UserName = u.Email, Email = u.Email };
-            var create = await userManager.CreateAsync(newUser, u.Password);
-
-            if (create.Succeeded)
-                await userManager.AddToRoleAsync(newUser, u.Role);
+            DataSeeder.Seed(context);
         }
-        else
-        {
-            if (!await userManager.IsInRoleAsync(existing, u.Role))
-                await userManager.AddToRoleAsync(existing, u.Role);
-        }
-    }
 
-    // Sprint 7: koppel seeded workouts aan een beheerder (user1) als er nog geen owner is
-    var user1 = await userManager.FindByEmailAsync("user1@demo.com");
-    if (user1 != null)
-    {
-        var workoutsWithoutOwner = context.Workouts
-            .Where(w => w.ManagerUserId == null)
-            .ToList();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
 
-        if (workoutsWithoutOwner.Count > 0)
+        if (!await roleManager.RoleExistsAsync("user"))
+            await roleManager.CreateAsync(new IdentityRole("user"));
+
+        if (!await roleManager.RoleExistsAsync("admin"))
+            await roleManager.CreateAsync(new IdentityRole("admin"));
+
+        var seedUsers = new (string Email, string Password, string Role)[]
         {
-            foreach (var w in workoutsWithoutOwner)
+            ("user1@demo.com",  "User123!",  "user"),
+            ("user2@demo.com",  "User123!",  "user"),
+            ("user3@demo.com",  "User123!",  "user"),
+            ("admin1@demo.com", "Admin123!", "admin"),
+            ("admin2@demo.com", "Admin123!", "admin")
+        };
+
+        foreach (var u in seedUsers)
+        {
+            var existing = await userManager.FindByEmailAsync(u.Email);
+
+            if (existing == null)
             {
-                w.ManagerUserId = user1.Id;
-            }
+                var newUser = new IdentityUser { UserName = u.Email, Email = u.Email };
+                var create = await userManager.CreateAsync(newUser, u.Password);
 
-            await context.SaveChangesAsync();
+                if (create.Succeeded)
+                    await userManager.AddToRoleAsync(newUser, u.Role);
+            }
+            else
+            {
+                if (!await userManager.IsInRoleAsync(existing, u.Role))
+                    await userManager.AddToRoleAsync(existing, u.Role);
+            }
+        }
+
+        var user1 = await userManager.FindByEmailAsync("user1@demo.com");
+        if (user1 != null)
+        {
+            var workoutsWithoutOwner = context.Workouts
+                .Where(w => w.ManagerUserId == null)
+                .ToList();
+
+            if (workoutsWithoutOwner.Count > 0)
+            {
+                foreach (var w in workoutsWithoutOwner)
+                {
+                    w.ManagerUserId = user1.Id;
+                }
+
+                await context.SaveChangesAsync();
+            }
         }
     }
 }
@@ -148,3 +147,5 @@ app.MapControllerRoute(
 app.MapRazorPages();
 
 await app.RunAsync();
+
+public partial class Program { }
