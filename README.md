@@ -438,31 +438,51 @@ De applicatie seedt automatisch volgende testgebruikers:
 
 Nieuwe registraties krijgen automatisch de rol **user**.
 
-### API Request – Unauthorized
-
+### API Request 1 – Anoniem (niet aangemeld) → moet falen
 ```http
-PUT /api/workouts/1
+POST http://localhost:5259/api/trainers
 Content-Type: application/json
 
 {
-  "description": "Updated description"
+  "name": "Test Trainer",
+  "email": "test.trainer@mail.com",
+  "birthDate": "1992-05-10",
+  "experienceYears": 5,
+  "rating": 4.3,
+  "phoneNumber": "0471 23 45 67"
 }
+```
 
+Response:
+```
 HTTP/1.1 401 Unauthorized
 ```
 
-### API Request – Authorized
-
+### API Request 2 – Aangemeld (cookie) → moet lukken
 ```http
-PUT /api/workouts/1
+POST http://localhost:5259/api/trainers
 Content-Type: application/json
 Cookie: .AspNetCore.Identity.Application=...
 
 {
-  "description": "Updated description"
+  "name": "Test Trainer",
+  "email": "test.trainer@mail.com",
+  "birthDate": "1992-05-10",
+  "experienceYears": 5,
+  "rating": 4.3,
+  "phoneNumber": "0471 23 45 67"
 }
-
-HTTP/1.1 204 No Content
 ```
 
-De workoutbeschrijving wordt succesvol aangepast.
+Response:
+```json
+{
+  "id": 6,
+  "name": "Test Trainer",
+  "email": "test.trainer@mail.com",
+  "birthDate": "1992-05-10T00:00:00",
+  "experienceYears": 5,
+  "rating": 4.3,
+  "phoneNumber": "0471 23 45 67"
+}
+```
