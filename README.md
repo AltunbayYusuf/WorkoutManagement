@@ -489,3 +489,27 @@ Content-Type: application/json
   "phoneNumber": "0471 23 45 67"
 }
 ```
+
+---
+## Sprint 8 — Unit Tests, Integration Tests & CI Pipeline
+
+### Testcommando
+```shell
+dotnet test
+```
+
+### Code coverage
+
+![Code coverage](coverage_screenshot.png)
+
+### Testklassen
+
+**Unit tests met verificatie (Moq):**
+`WorkoutManagement.Tests.UnitTests.ManagerTests`
+
+**Integratietests met autorisatie:**
+`WorkoutManagement.Tests.IntegrationTests.MvcIntegrationTests`
+
+### GitLab pipeline
+
+Na de push is de pipeline beschikbaar via de GitLab CI/CD pagina van dit project.
