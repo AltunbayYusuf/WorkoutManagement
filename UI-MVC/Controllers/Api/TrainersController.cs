@@ -36,7 +36,7 @@ namespace UI_MVC.Controllers.Api
         }
 
         [HttpPost]
-        [Authorize(Roles = "admin")]
+        [Authorize]
         public IActionResult Create([FromBody] CreateTrainerDto dto)
         {
             var createdTrainer = _manager.AddTrainer(
@@ -59,7 +59,7 @@ namespace UI_MVC.Controllers.Api
                 Rating = createdTrainer.Rating
             };
 
-            return Ok(result);
+            return CreatedAtAction(nameof(GetAll),result);
         }
     }
 }

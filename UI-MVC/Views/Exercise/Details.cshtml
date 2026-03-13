@@ -72,40 +72,47 @@ else
 
 <hr/>
 
-<h3>Add this exercise to a workout</h3>
-
-@if (TempData["Error"] != null)
+@if (User.Identity != null && User.Identity.IsAuthenticated)
 {
-    <div class="alert alert-warning">
-        @TempData["Error"]
-    </div>
+    <h3>Add this exercise to a workout</h3>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-warning">
+            @TempData["Error"]
+        </div>
+    }
+
+    <form asp-action="AddToWorkout" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="exerciseId" value="@Model.Exercise.Id"/>
+
+        <div class="mb-3">
+            <label class="form-label">Workout</label>
+            <select name="selectedWorkoutId" class="form-select" required>
+                @foreach (var w in Model.AllWorkouts)
+                {
+                    <option value="@w.Id">@w.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Order</label>
+            <input type="number"
+                   name="order"
+                   class="form-control"
+                   value="1"
+                   min="1"/>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Add to workout
+        </button>
+    </form>
 }
-
-<form asp-action="AddToWorkout" method="post">
-    @Html.AntiForgeryToken()
-
-    <input type="hidden" name="exerciseId" value="@Model.Exercise.Id"/>
-
-    <div class="mb-3">
-        <label class="form-label">Workout</label>
-        <select name="selectedWorkoutId" class="form-select" required>
-            @foreach (var w in Model.AllWorkouts)
-            {
-                <option value="@w.Id">@w.Name</option>
-            }
-        </select>
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Order</label>
-        <input type="number"
-               name="order"
-               class="form-control"
-               value="1"
-               min="1"/>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Add to workout
-    </button>
-</form>
+else
+{
+    <p class="text-muted">Log in om een oefening toe te voegen aan een workout.</p>
+}

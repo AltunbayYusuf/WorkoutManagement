@@ -1,10 +1,4 @@
-﻿### GET all trainers
-GET http://localhost:5259/api/trainers
-Accept: application/json
-<> 2025-12-17T143728.200.json
-
-
-### POST new trainer
+﻿### 1) Anonymous POST trainer -> must fail (401)
 POST http://localhost:5259/api/trainers
 Content-Type: application/json
 
@@ -17,10 +11,10 @@ Content-Type: application/json
   "phoneNumber": "0471 23 45 67"
 }
 
-### LOGIN as admin (saves cookie)
+### 2) Authenticated POST trainer -> must succeed (201)
 POST http://localhost:5259/api/trainers
 Content-Type: application/json
-Cookie: .AspNetCore.Identity.Application=PASTE_HIER_DE_COOKIE
+Cookie: .AspNetCore.Identity.Application=JOUW_COOKIE_HIER
 
 {
   "name": "Test Trainer",
@@ -30,26 +24,3 @@ Cookie: .AspNetCore.Identity.Application=PASTE_HIER_DE_COOKIE
   "rating": 4.3,
   "phoneNumber": "0471 23 45 67"
 }
-### 1) Anonymous -> must fail (401)
-POST http://localhost:5259/api/workoutexercises
-Content-Type: application/json
-
-{
-  "workoutId": 1,
-  "exerciseId": 1
-}
-
-### 2) Authenticated (cookie) -> must succeed (200)
-POST http://localhost:5259/api/workoutexercises
-Content-Type: application/json
-Cookie: .AspNetCore.Identity.Application=CfDJ8HKpzN77FlVLjl6eZ8oLFFDNkYDBrBY1i5nuFJ6iYCRzgjyPJOHSgR7GSnFJ9qsU-TDQZglisIfVA_oFDCWE9ELfLZy2OXkAfuuq5NcGCaQ7LrLJ4uCBG3Mb7R72Dp_-8KVz2xzxkdbgwsaG2lPWVLV8B0qy8-_Xx6psNlAIx86YdHKUJs7DfOrlTPSFUlbcC6dPXxIxt7qfU7_OmkAuuTcQd_mNjeMInNiWgLqAvmcbjhlM8cNudwtYdrNWd9Fko10MGezsAJZ1llZr1Fmg-XM-RQnXBrPMgfxCXGuzZLL6j4HvTyV8NfcZ-Z01GKrGpMF_SG5p-D17e94wA2PCL7ERdHCWrFdwLogKsgR3WH5RrmrOxNOxJRBNC-yZxmCnfaHxnwhKgW2IJlYRd2aR_OQqTp38Z3HzELqouPN50pDrJFW8N0IRHPbsfkztFEB_bbSSLakVMgmhyVYUecS17Whf7wew6ZK99cfHr74lcTYaKQSoXohFNFMAwNsAcYJqBAmA3589wT35--unnO2fc4dBTUP9Mat9XEastZrzau-Rz1cIkVp_wNr24iFiqjzJZBVN62euH_69wB_V5qIhjFnCCe_aKhy3gCZmv57M2CjIaUBs-ohizZC5-pRrP05YD7WCo9ucScI36RQvLUVz5hXbXr4Sq7hMns-HSMtAg1JGXExmu-DYp4Fmj5AbVBDTSQdz336AI9hVXIfI2nk6Y6ozJjHBKap3Gy11bkN0iSJ2wQ8VbPX3L3BW3OLluyV4HIjGBi39_CgOT4kzXEEbAEue6gMj5kBv3zA8y76fm_KXBSKcw2W4jlFoEZp2f74bWtoOUMmg4XrC7bTIkYQm5Qg
-
-{
-  "workoutId": 1,
-  "exerciseId": 10
-}
-
-
-<> 2025-12-22T185140.201.json
-<> 2025-12-17T144205.201.json
-<> 2025-12-17T143738.201.json
