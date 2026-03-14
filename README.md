@@ -512,5 +512,5 @@ dotnet test
 
 ### GitLab pipeline
 
-* [Bekijk hier het 'Tests' tabblad van de geslaagde pipeline](https://gitlab.com/kdg-ti/programmeren-2-dotnet/25-26/isb204/projects/yusuf.altunbay/-/pipelines/2384004488/test_report)
-* [Download hier het Code Coverage HTML rapport](https://gitlab.com/kdg-ti/programmeren-2-dotnet/25-26/isb204/projects/yusuf.altunbay/-/pipelines/2384004488/download)
+* [Bekijk hier het 'Tests' tabblad van de geslaagde pipeline](https://gitlab.com/kdg-ti/programmeren-2-dotnet/25-26/isb204/projects/yusuf.altunbay/-/pipelines/2384844313/test_report)
+* [Download hier het Code Coverage HTML rapport](https://gitlab.com/kdg-ti/programmeren-2-dotnet/25-26/isb204/projects/yusuf.altunbay/-/jobs/13493434070/artifacts/browse/TestResults/CoverageReport)
