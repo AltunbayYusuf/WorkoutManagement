@@ -508,7 +508,7 @@ dotnet test
 `WorkoutManagement.Tests.UnitTests.ManagerTests`
 
 **Integratietests met autorisatie:**
-`WorkoutManagement.Tests.IntegrationTests.MvcIntegrationTests`
+`WorkoutManagement.Tests.IntegrationTests.ApiIntegrationTests`
 
 ### GitLab pipeline
 
