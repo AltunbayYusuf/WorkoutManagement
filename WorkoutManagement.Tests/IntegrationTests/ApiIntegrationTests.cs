@@ -51,28 +51,23 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
 
         await context.Database.EnsureCreatedAsync();
 
-        // Rollen aanmaken
         if (!await roleManager.RoleExistsAsync("user"))
             await roleManager.CreateAsync(new IdentityRole("user"));
         if (!await roleManager.RoleExistsAsync("admin"))
             await roleManager.CreateAsync(new IdentityRole("admin"));
 
-        // user1 = owner van de workout
         var user1 = new IdentityUser { UserName = "user1@demo.com", Email = "user1@demo.com", EmailConfirmed = true };
         await userManager.CreateAsync(user1, "User123!");
         await userManager.AddToRoleAsync(user1, "user");
 
-        // user2 = gewone user, GEEN owner
         var user2 = new IdentityUser { UserName = "user2@demo.com", Email = "user2@demo.com", EmailConfirmed = true };
         await userManager.CreateAsync(user2, "User123!");
         await userManager.AddToRoleAsync(user2, "user");
 
-        // admin1 = admin, GEEN owner maar mag toch PUT
         var admin1 = new IdentityUser { UserName = "admin1@demo.com", Email = "admin1@demo.com", EmailConfirmed = true };
         await userManager.CreateAsync(admin1, "Admin123!");
         await userManager.AddToRoleAsync(admin1, "admin");
 
-        // Workout aanmaken en koppelen aan user1 als owner
         var workout = new Workout
         {
             Name = "Test Workout",
@@ -92,12 +87,10 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
             AllowAutoRedirect = false
         });
 
-        // Stap 1: loginpagina ophalen om antiforgery token te krijgen
         var getResponse = await client.GetAsync("/Identity/Account/Login");
         var html = await getResponse.Content.ReadAsStringAsync();
         var token = ExtractAntiForgeryToken(html);
 
-        // Stap 2: inloggen
         var loginData = new FormUrlEncodedContent(new[]
         {
             new KeyValuePair<string, string>("Input.Email", email),
@@ -119,7 +112,6 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
 
     public void Dispose() => _connection.Dispose();
 
-    // ─── Anonieme tests (bestaand) ───────────────────────────────────────────
 
     [Fact]
     public async Task GetTrainers_AnonymousUser_ReturnsOk()
@@ -146,7 +138,6 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(System.Net.HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
-    // ─── Complexe authorization tests (nieuw) ────────────────────────────────
 
     [Fact]
     public async Task PutWorkout_OwnerUser_Returns204()

@@ -17,7 +17,6 @@ public class ManagerTests
         _manager = new Manager(_repoMock.Object);
     }
 
-    // --- AddExercise ---
 
     [Fact]
     public void AddExercise_ValidData_ReturnsExercise()
@@ -48,7 +47,6 @@ public class ManagerTests
         _repoMock.Verify(r => r.CreateExercise(It.IsAny<Exercise>()), Times.Never);
     }
 
-    // --- AddExerciseToWorkout ---
 
     [Fact]
     public void AddExerciseToWorkout_WorkoutNotFound_ThrowsArgumentException()

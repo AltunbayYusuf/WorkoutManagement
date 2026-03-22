@@ -33,7 +33,6 @@ public class WorkoutController : Controller
             return NotFound();
         }
 
-        // Sprint 7: toon beheerder (email) op detailpagina
         string? managerEmail = null;
         if (!string.IsNullOrWhiteSpace(workout.ManagerUserId))
         {
@@ -43,7 +42,6 @@ public class WorkoutController : Controller
 
         ViewBag.ManagerEmail = managerEmail;
 
-        // Sprint 7: bepaal of de ingelogde user mag wijzigen (owner of admin)
         var currentUserId = _userManager.GetUserId(User);
         var isAuthenticated = User.Identity?.IsAuthenticated == true;
         var isOwner = isAuthenticated
@@ -75,7 +73,6 @@ public class WorkoutController : Controller
 
         try
         {
-            // Sprint 7: koppel workout aan ingelogde user
             var userId = _userManager.GetUserId(User);
 
             var workout = _manager.AddWorkout(

@@ -24,7 +24,6 @@ public class WorkoutControllerTests
         _controller = new WorkoutController(_managerMock.Object, _userManagerMock.Object);
     }
 
-    // --- Index ---
 
     [Fact]
     public void Index_ReturnsViewResult_WithWorkoutList()
@@ -49,11 +48,9 @@ public class WorkoutControllerTests
 
         _controller.Index();
 
-        // VERIFICATION
         _managerMock.Verify(m => m.GetAllWorkouts(), Times.Once);
     }
 
-    // --- Add POST ---
 
     [Fact]
     public void Add_InvalidModelState_ReturnsViewWithoutCallingManager()
@@ -64,7 +61,6 @@ public class WorkoutControllerTests
         var result = _controller.Add(vm);
 
         Assert.IsType<ViewResult>(result);
-        // VERIFICATION: manager mag niet worden aangeroepen bij ongeldig model
         _managerMock.Verify(m => m.AddWorkout(
             It.IsAny<string>(),
             It.IsAny<string>(),

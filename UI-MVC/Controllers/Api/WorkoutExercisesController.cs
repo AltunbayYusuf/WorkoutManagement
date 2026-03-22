@@ -26,7 +26,6 @@ namespace UI_MVC.Controllers.Api
             return Ok(workouts);
         }
 
-        // Sprint 7: data wijziging => enkel ingelogde user, en enkel owner/admin
         [Authorize]
         [HttpPost]
         public IActionResult AddExerciseToWorkout([FromBody] WorkoutExerciseDto dto)
@@ -36,7 +35,6 @@ namespace UI_MVC.Controllers.Api
                 return BadRequest("Invalid payload.");
             }
 
-            // haal workout op om owner te checken
             var workout = _manager.GetWorkoutWithExercises(dto.WorkoutId);
             if (workout == null)
             {
